@@ -6,7 +6,7 @@ export const ogSize = { width: 1200, height: 630 };
 
 /**
  * Social share image (1200×630) built from lib/site.ts text and the embedded logo (lib/og-logo.ts).
- * Used by app/opengraph-image.tsx and app/multi-year-calculator/opengraph-image.tsx.
+ * Used by the opengraph-image.tsx files in app/ (home and individual pages).
  */
 export async function renderOgImage(headline: string, subline: string) {
   return new ImageResponse(

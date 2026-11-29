@@ -12,24 +12,25 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project Architecture & Tech Stack
 - Framework: Next.js 16.4.6 (App Router, Turbopack; Cache Components is off because Cloudflare/OpenNext does not support it yet), React 19.3.0, TypeScript.
-- Styling: Tailwind CSS v4 base + hand-written CSS using design tokens (CSS variables): `app/globals.css` (all pages), `app/calculator-theme.css` and `app/components/calculator/calculator.css` (the two calculator pages).
-- Fonts: self-hosted in `app/fonts/` via `next/font/local` (no request to Google). Inter everywhere; Space Grotesk headings on the non-calculator pages only; Amiri (400 on the home page, 700 on the multi-year page) for the Quran verse.
+- Styling: Tailwind CSS v4 base + hand-written CSS using design tokens (CSS variables): `app/globals.css` (all pages), `app/calculator-theme.css` and `app/components/calculator/calculator.css` (the two calculator pages), `app/components/info/*.css` (Privacy, Terms, About).
+- Fonts: self-hosted in `app/fonts/` via `next/font/local` (no request to Google). Inter everywhere; Space Grotesk headings on the older placeholder pages and the sitemap only; Amiri (400 on the home page, 700 on the multi-year page) for the Quran verse.
 - Charts: Recharts (`app/components/calculator/charts.tsx`). PDF: `@react-pdf/renderer`, loaded with `import()` only when "Download PDF" is clicked (`calculator/pdf/reports.tsx`).
 - Calculations: standalone TypeScript modules in `lib/` (`tax.ts`, `salary-history.ts`). **Do not change tax logic without tests.**
-- Design reference: the two calculator pages follow "Calculator Pages Design" below. Other pages follow `design-ref/` (read `design-ref/README.md`).
+- Design reference: the two calculator pages follow "Calculator Pages Design" below. Privacy, Terms and About follow "Information Pages". Other pages follow `design-ref/` (read `design-ref/README.md`).
 
 ## Component Organization
 ```
 app/
   layout.tsx, page.tsx, not-found.tsx, robots.ts, sitemap.ts, manifest.ts, opengraph-image.tsx
   multi-year-calculator/page.tsx (+ opengraph-image.tsx)
-  about/page.tsx, contact/page.tsx, blog/page.tsx, terms-of-use/page.tsx, privacy-policy/page.tsx
+  about/, terms-of-use/, privacy-policy/ (page.tsx + opengraph-image.tsx), contact/page.tsx, blog/page.tsx
   tax-guides/
     income-tax-slabs/page.tsx, tax-deductions-and-credits/page.tsx, filing-your-tax-return/page.tsx
   components/
     calculator/  SingleYearCalculator, MultiYearCalculator, charts, ui, pdf/reports, calculator.css
     layout/      Header, Footer, CurrentYear, Logo, NavLinks, OfflineSupport, ScrollObserver, RiseOnScroll
     sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, WhoWeAreSection, HelpSection, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, TaxSlabsSection, ExploreCalculatorsSection, PlaceholderPage
+    info/        PageHero, LegalDocument, TocSpy, parts, icons, info.css, page-hero.css
     seo/         JsonLd
     sitemap/     SitemapBrowser, QrDialog, icons, sitemap.css
 lib/  tax.ts, salary-history.ts, format.ts, share.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
@@ -38,7 +39,7 @@ tests/
 
 ## Routes
 - `/`: Single Year calculator. `/multi-year-calculator`: Multi-Year calculator. The mode tabs are real links.
-- `/about`, `/contact`, `/blog`, `/terms-of-use`, `/privacy-policy`: Informational & legal pages.
+- `/about`, `/terms-of-use`, `/privacy-policy`: Informational & legal pages (see "Information Pages"). `/contact`, `/blog`: placeholders.
 - `/tax-guides/income-tax-slabs`, `/tax-guides/tax-deductions-and-credits`, `/tax-guides/filing-your-tax-return`: Tax guide pages.
 - `/sitemap`: visitor sitemap (WordPress-style Pages / Posts). Data: `getContentGroups()` in `lib/content.ts` (pages from `lib/site.ts`, posts from `posts` there). **The Posts tab is only rendered when `posts` is not empty.** Each entry: Open, Copy link, QR dialog (`qrcode` package, made in the browser; copy image / download PNG / copy link). `app/sitemap.ts` (sitemap.xml) reads the same data. New page → add to `PAGES` in `public/sw.js` for offline use.
 - All pages are statically prerendered. Calculator state is client-side only.
@@ -68,6 +69,14 @@ tests/
 - **FAQ:** the `#faqs` section of the calculator page you are on, otherwise `/#faqs`.
 - **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). Opens on click, Enter, Space or arrow keys; one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 920px it is a toggled panel with expanding groups. All links are in the server HTML.
 - `tests/navigation.test.ts` fails if a menu link has no page or section.
+
+## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`)
+- **Hero:** every information page starts with `PageHero` (`app/components/info/PageHero.tsx`): eyebrow, title, description, breadcrumbs, and optionally the update date, actions, feature points and an aside. Reuse it for new information pages. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
+- **Legal documents:** pass `sections` (id, title, icon, body) to `LegalDocument`; numbering and both tables of contents follow the array. Keep ids stable.
+- **Dates:** `pageDates` in `lib/site.ts` is shown as "Last Updated" and written to sitemap.xml. Change it by hand when the wording changes.
+- **Accuracy rule:** the Privacy Policy describes the code. Before adding analytics, ads (AdSense also needs a certified consent tool for EEA/UK/Swiss visitors), cookies, forms, accounts, browser storage or another third party, update that text, the summary and highlight cards, the Terms and the About page.
+- **Style:** everything scoped to `.ph` (hero) or `.ft-page` / `.ft-` classes. Inter, the calculator colours, no scroll animation. `TocSpy` is the only client code; contents links work without it.
+- **Claims:** no government affiliation, team history, credentials or contact form.
 
 ## Home Page Section Order
 Hero + calculator, "On this page" links, Common salaries, Tax slabs, FAQ, Explore calculators, Who we are, Official resources, Quran reflection, Need help, footer.
@@ -185,7 +194,7 @@ Hero + calculator, "On this page" links, Common salaries, Tax slabs, FAQ, Explor
 - JSON-LD is serialised with `<` escaped (`app/components/seo/JsonLd.tsx`).
 
 ## SEO
-- All SEO text/settings: `lib/site.ts` and `lib/faqs.ts`. Builders: `lib/seo.ts`. Guide: `SEO.md`.
+- All SEO text/settings: `lib/site.ts` and `lib/faqs.ts` (the body text of the information pages is in their `page.tsx`). Builders: `lib/seo.ts`. Guide: `SEO.md`.
 - Per page: title, description, canonical, Open Graph/Twitter, JSON-LD (WebPage, WebApplication, FAQPage, BreadcrumbList). Site-wide: Organization + WebSite, robots, sitemap, manifest, icons.
 - One H1 per page (Hero), H2 for sections, H3 for cards/FAQ items.
 

@@ -10,7 +10,7 @@ export function pageMetadata(key: PageKey): Metadata {
   const url = absoluteUrl(page.path);
   const socialTitle = page.socialTitle ?? fullTitle(page);
   return {
-    title: page.title,
+    title: page.absoluteTitle ? { absolute: page.title } : page.title,
     description: page.description,
     keywords: page.keywords,
     // The canonical is always the clean URL. Shared links (…?fy=2025&sal=…) therefore
@@ -122,8 +122,11 @@ export function pageJsonLd(key: CalculatorKey, faqs: Faq[]) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-/** WebPage + BreadcrumbList for a plain information page (for example the sitemap). */
-export function infoPageJsonLd(key: Exclude<PageKey, CalculatorKey>) {
+/**
+ * WebPage + BreadcrumbList for a plain information page. `homeCrumb` is the name of the first
+ * breadcrumb; pass the same text the page shows.
+ */
+export function infoPageJsonLd(key: Exclude<PageKey, CalculatorKey>, homeCrumb: string = pages.home.navLabel) {
   const page = pages[key];
   const url = absoluteUrl(page.path);
   return {
@@ -142,7 +145,7 @@ export function infoPageJsonLd(key: Exclude<PageKey, CalculatorKey>) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumbs`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: pages.home.navLabel, item: absoluteUrl(pages.home.path) },
+          { "@type": "ListItem", position: 1, name: homeCrumb, item: absoluteUrl(pages.home.path) },
           { "@type": "ListItem", position: 2, name: page.navLabel, item: url },
         ],
       },
