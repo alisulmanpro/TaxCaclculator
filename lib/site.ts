@@ -105,7 +105,7 @@ export const pages: Record<PageKey, PageSeo> = {
       "take home salary Pakistan",
       "monthly tax calculator",
     ],
-    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-11-28" },
+    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-11-30" },
     navLabel: "Salary tax",
     appDescription:
       "Calculates Pakistan salaried-person income tax, monthly and annual take-home pay, tax slabs and year-to-year comparison.",

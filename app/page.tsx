@@ -6,8 +6,10 @@ import CommonSalariesSection from "@/app/components/sections/CommonSalariesSecti
 import TaxSlabsSection from "@/app/components/sections/TaxSlabsSection";
 import FaqSection from "@/app/components/sections/FaqSection";
 import ExploreCalculatorsSection from "@/app/components/sections/ExploreCalculatorsSection";
+import WhoWeAreSection from "@/app/components/sections/WhoWeAreSection";
 import ResourcesSection from "@/app/components/sections/ResourcesSection";
 import QuranReflection from "@/app/components/sections/QuranReflection";
+import HelpSection from "@/app/components/sections/HelpSection";
 import SectionNav from "@/app/components/sections/SectionNav";
 import RiseOnScroll from "@/app/components/layout/RiseOnScroll";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -19,7 +21,7 @@ export const metadata: Metadata = pageMetadata("home");
 
 export default function Home() {
   return (
-    <main id="main" className="fx-theme">
+    <main id="main" className="fx-theme fx-home">
       <JsonLd data={pageJsonLd("home", singleYearFaqs)} />
       <Hero intro={<HomeHeroIntro />}>
         <SingleYearCalculator />
@@ -37,8 +39,10 @@ export default function Home() {
       <TaxSlabsSection />
       <FaqSection faqs={singleYearFaqs} />
       <ExploreCalculatorsSection />
+      <WhoWeAreSection />
       <ResourcesSection />
-      <QuranReflection />
+      <QuranReflection variant="warm" />
+      <HelpSection />
       <RiseOnScroll />
     </main>
   );

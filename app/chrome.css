@@ -10,7 +10,10 @@
   --orange: #f28c28;
   --orange-on-dark: #ffc27a;
   --line: #dce7e0;
+  --line-soft: #e8efeb;
+  --tint: #eaf3ee;
   --ink: #24352e;
+  --ink-muted: #52635a;
   --on-dark: #e6f0ea;
   --on-dark-muted: #bcd5c8;
   --wrap: 1120px;
@@ -49,27 +52,292 @@
   height: 52px;
   width: auto;
 }
+/*
+ * Main navigation (components/layout/NavLinks.tsx). Base rules are the small-screen menu:
+ * a panel under the header with groups that expand in place. From 920px it becomes a menu bar
+ * with floating dropdowns.
+ */
+.site-header {
+  position: relative;
+  z-index: 40; /* dropdowns sit above sticky page content, below the skip link and offline notice */
+  -webkit-tap-highlight-color: rgba(15, 92, 69, 0.1);
+}
+.nav-burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--green);
+}
+.nav-burger[aria-expanded="true"] {
+  background: var(--tint);
+  border-color: var(--green);
+}
 .site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px var(--gutter) 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 24px 32px -24px rgba(10, 63, 48, 0.35);
+  font-size: 16px;
+  font-weight: 550;
+}
+.site-nav[data-open] {
+  display: block;
+}
+.site-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-item + .nav-item {
+  border-top: 1px solid var(--line-soft);
+}
+.nav-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  align-items: stretch;
+}
+.nav-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  color: var(--ink);
+  font-weight: inherit;
+  text-decoration: none;
+}
+.nav-menu-button {
+  justify-content: space-between;
+}
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  color: var(--ink);
+}
+.nav-menu-button .nav-chevron {
+  margin-right: 18px;
+}
+.nav-link:hover,
+.nav-toggle:hover {
+  color: var(--green);
+}
+/* The current page: colour and an orange line. Weight stays, so nothing moves between pages. */
+.nav-link[aria-current="page"],
+.nav-item[data-current] .nav-link {
+  color: var(--green);
+  text-decoration: underline 3px var(--orange);
+  text-underline-offset: 8px;
+}
+.nav-panel {
+  display: none;
+  margin-bottom: 10px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.nav-item[data-open] .nav-panel {
+  display: block;
+}
+.nav-item[data-open] .nav-chevron {
+  transform: rotate(180deg);
+}
+.nav-group + .nav-group {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.nav-group-title {
+  padding: 2px 12px 4px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.nav-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink);
   font-size: 15px;
   font-weight: 500;
-}
-.site-nav a {
-  color: var(--ink);
+  line-height: 1.4;
   text-decoration: none;
-  padding: 8px 0 6px;
-  border-bottom: 3px solid transparent;
 }
-.site-nav a:hover {
+.nav-panel a:hover {
+  background: #fff;
   color: var(--green);
-  border-bottom-color: var(--line);
 }
-.site-nav a[aria-current="page"] {
+.nav-panel a[aria-current="page"] {
+  background: #fff;
   color: var(--green);
-  font-weight: 600;
-  border-bottom-color: var(--orange);
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+@media (min-width: 920px) {
+  .nav-burger {
+    display: none;
+  }
+  .site-nav {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .site-nav .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-item {
+    position: relative;
+  }
+  .nav-item + .nav-item {
+    border-top: 0;
+  }
+  /* The underline belongs to the whole item, so it spans a label and its arrow. */
+  .nav-row {
+    align-items: center;
+    border-bottom: 3px solid transparent;
+    padding-top: 3px;
+  }
+  .nav-item > .nav-link {
+    min-height: 50px; /* the same box as a dropdown item: 44px plus the two 3px edges */
+    border-bottom: 3px solid transparent;
+    padding-top: 3px;
+  }
+  .nav-link {
+    flex: none;
+    gap: 6px;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .nav-toggle {
+    min-width: 26px;
+    min-height: 44px;
+    margin-right: -7px;
+    border-radius: 6px;
+  }
+  .nav-menu-button .nav-chevron {
+    margin-right: 0;
+  }
+  .nav-item > .nav-link:hover,
+  .nav-row:hover,
+  .nav-item[data-open] .nav-row {
+    border-bottom-color: var(--line);
+  }
+  .nav-item > .nav-link[aria-current="page"],
+  .nav-item[data-current] .nav-row {
+    border-bottom-color: var(--orange);
+  }
+  .nav-link[aria-current="page"],
+  .nav-item[data-current] .nav-link {
+    text-decoration: none;
+  }
+  .nav-panel,
+  .nav-item[data-open] .nav-panel {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: -18px;
+    width: max-content;
+    min-width: 232px;
+    max-width: 340px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 22px 40px -22px rgba(10, 63, 48, 0.4), 0 2px 6px rgba(10, 63, 48, 0.06);
+  }
+  .nav-panel {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .nav-item[data-open] .nav-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .nav-panel a {
+    min-height: 40px;
+  }
+  .nav-panel a:hover,
+  .nav-panel a[aria-current="page"] {
+    background: var(--tint);
+  }
+}
+
+/* Without JavaScript the toggles cannot work, so show every link. */
+@media (scripting: none) {
+  .nav-burger,
+  .nav-toggle,
+  .nav-chevron {
+    display: none;
+  }
+  .nav-root {
+    flex-basis: 100%;
+  }
+  .site-nav {
+    display: block;
+    position: static;
+    max-height: none;
+    box-shadow: none;
+  }
+  .site-nav .nav-list {
+    display: block;
+  }
+  .site-nav .nav-panel {
+    display: block;
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    width: auto;
+    max-width: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link,
+  .nav-toggle,
+  .nav-row,
+  .nav-panel a {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .nav-chevron {
+    transition: transform 0.2s ease;
+  }
+  @media (min-width: 920px) {
+    /* visibility waits for the fade on closing, and changes at once on opening so focus can move in. */
+    .nav-panel {
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+    }
+    .nav-item[data-open] .nav-panel {
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+    }
+  }
 }
 
 /* ──────────────────────────────────────────── Footer ──────────────────────────────────────────── */
@@ -199,14 +467,9 @@
 @media (max-width: 540px) {
   .site-header-inner {
     padding-block: 8px;
-    gap: 4px 24px;
   }
   .brand-logo img {
     height: 42px;
-  }
-  .site-nav {
-    gap: 2px 18px;
-    font-size: 14.5px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
