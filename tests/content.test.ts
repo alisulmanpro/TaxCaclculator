@@ -10,11 +10,11 @@ const post = (path: string, published: string, updated?: string): PostSeo => ({
   updated,
 });
 
-test("pages: home, calculators and the sitemap itself are listed with full URLs", () => {
+test("pages: calculators, information pages and the sitemap itself are listed with full URLs", () => {
   const entries = getPageEntries();
   assert.deepEqual(
     entries.map((e) => e.path),
-    ["/", "/multi-year-calculator", "/sitemap"],
+    ["/", "/multi-year-calculator", "/about", "/privacy-policy", "/terms-of-use", "/sitemap"],
   );
   assert.ok(entries.every((e) => e.kind === "page" && e.url.startsWith("http") && e.title && e.description));
   assert.equal(entries[0].url.endsWith("/"), false); // home is the bare domain

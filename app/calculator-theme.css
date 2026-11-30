@@ -248,6 +248,10 @@ body:has(> main.fx-theme) {
   border-color: var(--green);
 }
 
+.fx-home .fx-jump {
+  padding-bottom: 44px;
+}
+
 /* ─────────────────────────────────────────── Sections ─────────────────────────────────────────── */
 .fx-section {
   padding: 68px 0;
@@ -796,6 +800,138 @@ body:has(> main.fx-theme) {
   font-weight: 700;
 }
 
+/* ───────────────────────────────────────── Who we are (home) ───────────────────────────────────────── */
+.who-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.who-card > * {
+  min-width: 0;
+}
+.who-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.who-intro .fx-head {
+  max-width: 34em;
+}
+.who-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 20px;
+  border-radius: var(--radius-field);
+  border: 1.5px solid var(--green);
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.who-cta:hover {
+  background: var(--green);
+  color: #fff;
+}
+.who-points {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.who-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 15.5px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.who-points svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--green);
+}
+
+/* ───────────────────────────────────────── Need help (home) ───────────────────────────────────────── */
+.help-section {
+  padding: 0 0 64px;
+}
+.help-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 32px 34px;
+  background: var(--tint);
+  border: 1px solid #c7ddd0;
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+.help-eyebrow {
+  color: var(--orange-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.help-card h2 {
+  margin-top: 8px;
+  font-size: clamp(23px, 2.8vw, 32px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.help-text {
+  max-width: 34em;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  margin-top: 22px;
+  padding: 0 30px;
+  border-radius: var(--radius-field);
+  background: var(--green);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.help-button:hover {
+  background: var(--green-hover);
+  color: #fff;
+}
+.help-button svg {
+  color: var(--orange-on-dark);
+}
+.help-note {
+  margin-top: 14px;
+  color: #52635a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.help-note span {
+  color: var(--ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
 /* ───────────────────────────────────────── Quran reflection ───────────────────────────────────────── */
 .quran-reflection {
   padding-block: 56px 64px;
@@ -851,6 +987,56 @@ body:has(> main.fx-theme) {
   font-weight: 600;
 }
 
+/* Home page: pale warm card. Solid colours, so text and border stay fully readable.
+   Translation and reference sit left, the Arabic right, on wide screens. */
+.quran-warm {
+  padding-block: 56px 32px;
+}
+.quran-warm .quran-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "tagline"
+    "arabic"
+    "translation"
+    "citation";
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 40px 26px;
+  background: #fff8ed;
+  border: 1px solid #f0d7b0;
+  color: #111111;
+}
+/* The quote's two lines are placed on the card's grid directly. */
+.quran-warm .quran-quote {
+  display: contents;
+}
+.quran-warm .quran-tagline {
+  grid-area: tagline;
+  color: #965000;
+}
+.quran-warm .quran-arabic {
+  grid-area: arabic;
+  color: #111111;
+  font-size: clamp(30px, 4.2vw, 42px);
+  font-weight: 400;
+  line-height: 1.9;
+}
+.quran-warm .quran-translation {
+  grid-area: translation;
+  color: #36443d;
+  font-size: clamp(16px, 1.7vw, 18px);
+  font-style: normal;
+}
+.quran-warm .quran-citation {
+  grid-area: citation;
+}
+.quran-warm .quran-badge {
+  border-color: #f0d7b0;
+  background: #ffffff;
+  color: #0f5c45;
+}
+
 /* ─────────────────────────────────────────── Heading color ─────────────────────────────────────────── */
 /* Black headings on the light surfaces of both calculator pages. The footer and other dark
    panels are outside this selector or contain no headings, so their text stays light. */
@@ -866,6 +1052,43 @@ body:has(> main.fx-theme) {
   }
 }
 @media (min-width: 860px) {
+  .who-card {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 44px;
+    padding: 36px 40px;
+  }
+  .who-points {
+    padding: 0 0 0 40px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .quran-warm .quran-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    /* The tagline row is empty on the home page, so it takes no gap there. */
+    grid-template-areas:
+      "translation arabic"
+      "citation arabic";
+    align-items: center;
+    column-gap: 40px;
+  }
+  .quran-warm .quran-translation,
+  .quran-warm .quran-citation {
+    justify-self: start;
+    text-align: left;
+  }
+  .quran-warm .quran-translation {
+    align-self: end;
+  }
+  .quran-warm .quran-citation {
+    align-self: start;
+  }
+  .quran-warm .quran-arabic {
+    justify-self: end;
+    text-align: right;
+  }
+  .quran-warm .quran-tagline {
+    display: none;
+  }
   .fx-hero-grid {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
@@ -908,6 +1131,9 @@ body:has(> main.fx-theme) {
   .fx-section {
     padding: 48px 0;
   }
+  .fx-home .fx-jump {
+    padding-bottom: 32px;
+  }
   .quran-reflection {
     padding-block: 36px 44px;
   }
@@ -917,6 +1143,24 @@ body:has(> main.fx-theme) {
   .calc-method-card,
   .resource-card {
     padding: 20px;
+  }
+  .who-card {
+    padding: 24px 20px;
+  }
+  .quran-warm {
+    padding-block: 36px 20px;
+  }
+  .quran-warm .quran-card {
+    padding: 22px 18px;
+  }
+  .help-section {
+    padding-bottom: 44px;
+  }
+  .help-card {
+    padding: 30px 18px 26px;
+  }
+  .help-button {
+    align-self: stretch;
   }
 }
 @media (max-width: 600px) {
@@ -1003,6 +1247,8 @@ body:has(> main.fx-theme) {
     animation: fade-up 0.45s var(--ease-out) backwards;
   }
   .fx-jump a,
+  .who-cta,
+  .help-button,
   .tool-card,
   .resource-card,
   .fx-year-tab,

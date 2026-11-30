@@ -12,6 +12,16 @@
 //  and it changes everywhere.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * "Last updated" dates of the information pages (YYYY-MM-DD). Change a date only when that page's
+ * wording changes: it is shown on the page and written to sitemap.xml.
+ */
+export const pageDates = {
+  about: "2026-11-30",
+  privacy: "2026-11-30",
+  terms: "2026-11-30",
+} as const;
+
 export const site = {
   /** Brand name shown in titles, structured data and the share image. */
   name: "FindTaxCalculator.com",
@@ -59,7 +69,7 @@ export const site = {
   officialResourcesLastReviewed: "14 November 2026",
 } as const;
 
-export type PageKey = "home" | "multiYear" | "sitemap";
+export type PageKey = "home" | "multiYear" | "about" | "privacy" | "terms" | "sitemap";
 /** Pages that are calculators (they get WebApplication structured data). */
 export type CalculatorKey = "home" | "multiYear";
 
@@ -68,6 +78,8 @@ export type PageSeo = {
   path: string;
   /** <title> — the site name is added automatically ("… | Tax Calculator"). Keep the total ≤ 60 characters. */
   title: string;
+  /** Use `title` exactly as written, without adding the site name. */
+  absoluteTitle?: boolean;
   /** Meta description — aim for 140–160 characters. */
   description: string;
   /** Visible <h1>. */
@@ -105,7 +117,7 @@ export const pages: Record<PageKey, PageSeo> = {
       "take home salary Pakistan",
       "monthly tax calculator",
     ],
-    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-11-28" },
+    sitemap: { priority: 1, changeFrequency: "monthly", lastModified: "2026-11-30" },
     navLabel: "Salary tax",
     appDescription:
       "Calculates Pakistan salaried-person income tax, monthly and annual take-home pay, tax slabs and year-to-year comparison.",
@@ -130,16 +142,54 @@ export const pages: Record<PageKey, PageSeo> = {
     appDescription:
       "Calculates Pakistan salary income tax across several salary periods, splitting each period by fiscal year and adding up gross, tax and net income.",
   },
+  about: {
+    path: "/about",
+    title: "About FindTaxCalculator | Pakistan Income Tax Calculators",
+    absoluteTitle: true,
+    description:
+      "Learn about FindTaxCalculator, our mission, Pakistan income tax calculators and our approach to helping users understand salary tax and take-home pay.",
+    h1: "Making Pakistan Income Tax Easier to Understand",
+    lead: "Discover our purpose, our approach and how our calculators help you understand salary income tax and take-home pay in Pakistan.",
+    socialTitle: "About FindTaxCalculator",
+    socialImageText: "Salary tax and take-home pay, made easier to understand",
+    keywords: ["about FindTaxCalculator", "Pakistan income tax calculators", "salary tax Pakistan"],
+    sitemap: { priority: 0.5, changeFrequency: "yearly", lastModified: pageDates.about },
+    navLabel: "About Us",
+  },
+  privacy: {
+    path: "/privacy-policy",
+    title: "Privacy Policy",
+    description:
+      "Read the FindTaxCalculator Privacy Policy to understand how we handle calculator inputs, website information, cookies, analytics and advertising.",
+    h1: "Your Privacy Matters to Us",
+    lead: "Understand how FindTaxCalculator handles website usage, calculator inputs, cookies and related information.",
+    socialImageText: "How calculator inputs, cookies and website data are handled",
+    keywords: ["FindTaxCalculator privacy policy", "calculator privacy", "cookies and advertising"],
+    sitemap: { priority: 0.4, changeFrequency: "yearly", lastModified: pageDates.privacy },
+    navLabel: "Privacy Policy",
+  },
+  terms: {
+    path: "/terms-of-use",
+    title: "Terms of Use",
+    description:
+      "Review the terms of use for FindTaxCalculator, including calculator estimates, user responsibilities, tax information and website limitations.",
+    h1: "Terms of Use",
+    lead: "Please review the terms and conditions governing your use of FindTaxCalculator and its tax calculation tools.",
+    socialImageText: "Estimates, responsibilities and limits of our calculators",
+    keywords: ["FindTaxCalculator terms of use", "tax calculator disclaimer"],
+    sitemap: { priority: 0.4, changeFrequency: "yearly", lastModified: pageDates.terms },
+    navLabel: "Terms of Use",
+  },
   sitemap: {
     path: "/sitemap",
     title: "Sitemap",
     description:
-      "The calculators of FindTaxCalculator.com in one place. Open a page, copy its link or scan a QR code to share it.",
+      "The calculators and key pages of FindTaxCalculator.com in one place. Open a page, copy its link or scan a QR code to share it.",
     h1: "Sitemap",
-    lead: "Our calculators in one place. Open one, copy its link or scan its QR code.",
-    socialImageText: "Our calculators in one place",
+    lead: "Our calculators and key pages in one place. Open one, copy its link or scan its QR code.",
+    socialImageText: "Our calculators and key pages in one place",
     keywords: ["FindTaxCalculator sitemap", "Pakistan tax calculator pages"],
-    sitemap: { priority: 0.3, changeFrequency: "monthly", lastModified: "2026-11-28" },
+    sitemap: { priority: 0.3, changeFrequency: "monthly", lastModified: "2026-11-30" },
     navLabel: "Sitemap",
   },
 };
@@ -148,4 +198,10 @@ export const pages: Record<PageKey, PageSeo> = {
 export const absoluteUrl = (path: string) => `${site.url}${path === "/" ? "" : path}`;
 
 /** Full <title> text including the site name (used in social cards and the JSON-LD name). */
-export const fullTitle = (page: PageSeo) => `${page.title} | ${site.name}`;
+export const fullTitle = (page: PageSeo) => (page.absoluteTitle ? page.title : `${page.title} | ${site.name}`);
+
+/** "2026-11-30" → "30 November 2026" (the same on every server and browser). */
+export const longDate = (isoDate: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${isoDate}T00:00:00Z`),
+  );

@@ -12,33 +12,34 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project Architecture & Tech Stack
 - Framework: Next.js 16.4.6 (App Router, Turbopack; Cache Components is off because Cloudflare/OpenNext does not support it yet), React 19.3.0, TypeScript.
-- Styling: Tailwind CSS v4 base + hand-written CSS using design tokens (CSS variables): `app/globals.css` (all pages), `app/calculator-theme.css` and `app/components/calculator/calculator.css` (the two calculator pages).
-- Fonts: self-hosted in `app/fonts/` via `next/font/local` (no request to Google). Inter everywhere; Space Grotesk headings on the non-calculator pages only; Amiri for the Quran verse.
+- Styling: Tailwind CSS v4 base + hand-written CSS using design tokens (CSS variables): `app/globals.css` (all pages), `app/calculator-theme.css` and `app/components/calculator/calculator.css` (the two calculator pages), `app/components/info/*.css` (Privacy, Terms, About).
+- Fonts: self-hosted in `app/fonts/` via `next/font/local` (no request to Google). Inter everywhere; Space Grotesk headings on the older placeholder pages and the sitemap only; Amiri (400 on the home page, 700 on the multi-year page) for the Quran verse.
 - Charts: Recharts (`app/components/calculator/charts.tsx`). PDF: `@react-pdf/renderer`, loaded with `import()` only when "Download PDF" is clicked (`calculator/pdf/reports.tsx`).
 - Calculations: standalone TypeScript modules in `lib/` (`tax.ts`, `salary-history.ts`). **Do not change tax logic without tests.**
-- Design reference: the two calculator pages follow "Calculator Pages Design" below. Other pages follow `design-ref/` (read `design-ref/README.md`).
+- Design reference: the two calculator pages follow "Calculator Pages Design" below. Privacy, Terms and About follow "Information Pages". Other pages follow `design-ref/` (read `design-ref/README.md`).
 
 ## Component Organization
 ```
 app/
   layout.tsx, page.tsx, not-found.tsx, robots.ts, sitemap.ts, manifest.ts, opengraph-image.tsx
   multi-year-calculator/page.tsx (+ opengraph-image.tsx)
-  about/page.tsx, contact/page.tsx, blog/page.tsx, terms-of-use/page.tsx, privacy-policy/page.tsx
+  about/, terms-of-use/, privacy-policy/ (page.tsx + opengraph-image.tsx), contact/page.tsx, blog/page.tsx
   tax-guides/
     income-tax-slabs/page.tsx, tax-deductions-and-credits/page.tsx, filing-your-tax-return/page.tsx
   components/
     calculator/  SingleYearCalculator, MultiYearCalculator, charts, ui, pdf/reports, calculator.css
     layout/      Header, Footer, CurrentYear, Logo, NavLinks, OfflineSupport, ScrollObserver, RiseOnScroll
-    sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, TaxSlabsSection, ExploreCalculatorsSection, PlaceholderPage
+    sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, WhoWeAreSection, HelpSection, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, TaxSlabsSection, ExploreCalculatorsSection, PlaceholderPage
+    info/        PageHero, LegalDocument, TocSpy, parts, icons, info.css, page-hero.css
     seo/         JsonLd
     sitemap/     SitemapBrowser, QrDialog, icons, sitemap.css
-lib/  tax.ts, salary-history.ts, format.ts, share.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts
+lib/  tax.ts, salary-history.ts, format.ts, share.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
 tests/
 ```
 
 ## Routes
 - `/`: Single Year calculator. `/multi-year-calculator`: Multi-Year calculator. The mode tabs are real links.
-- `/about`, `/contact`, `/blog`, `/terms-of-use`, `/privacy-policy`: Informational & legal pages.
+- `/about`, `/terms-of-use`, `/privacy-policy`: Informational & legal pages (see "Information Pages"). `/contact`, `/blog`: placeholders.
 - `/tax-guides/income-tax-slabs`, `/tax-guides/tax-deductions-and-credits`, `/tax-guides/filing-your-tax-return`: Tax guide pages.
 - `/sitemap`: visitor sitemap (WordPress-style Pages / Posts). Data: `getContentGroups()` in `lib/content.ts` (pages from `lib/site.ts`, posts from `posts` there). **The Posts tab is only rendered when `posts` is not empty.** Each entry: Open, Copy link, QR dialog (`qrcode` package, made in the browser; copy image / download PNG / copy link). `app/sitemap.ts` (sitemap.xml) reads the same data. New page → add to `PAGES` in `public/sw.js` for offline use.
 - All pages are statically prerendered. Calculator state is client-side only.
@@ -60,6 +61,28 @@ tests/
 - **Type:** Inter only. Sentence-level hierarchy via `.fx-title` / `.fx-lead`; inputs at least 52px high.
 - **Motion:** one hero entrance, one reveal per section (`.scroll-reveal` on the section's wrapper, not on each card), short hover/open transitions. All inside `prefers-reduced-motion: no-preference`. Exception: the two home table sections raise their pieces one at a time as you scroll (`.fx-rise` + `RiseOnScroll.tsx`).
 - **Headings:** black (`#111111`) on the light surfaces of both calculator pages; text on dark green stays white.
+
+## Main Navigation (`NavLinks.tsx`, `lib/navigation.ts`, styles in `app/chrome.css`)
+- **Items, in order, and no others:** Home, Calculators (dropdown only), Tax Guides (link plus dropdown), FAQ, About Us, Contact Us.
+- **Calculators dropdown:** "All Tax Calculators" (`/#explore-calculators`), then every category and tool of `lib/tools-directory.ts`.
+- **Tax Guides dropdown:** Tax Guides, Tax Slabs (`/#tax-slabs`), Terms and Conditions, Privacy Policy. There is no `/tax-guides` index page; the label opens `/tax-guides/income-tax-slabs`.
+- **FAQ:** the `#faqs` section of the calculator page you are on, otherwise `/#faqs`.
+- **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). Opens on click, Enter, Space or arrow keys; one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 920px it is a toggled panel with expanding groups. All links are in the server HTML.
+- `tests/navigation.test.ts` fails if a menu link has no page or section.
+
+## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`)
+- **Hero:** every information page starts with `PageHero` (`app/components/info/PageHero.tsx`): eyebrow, title, description, breadcrumbs, and optionally the update date, actions, feature points and an aside. Reuse it for new information pages. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
+- **Legal documents:** pass `sections` (id, title, icon, body) to `LegalDocument`; numbering and both tables of contents follow the array. Keep ids stable.
+- **Dates:** `pageDates` in `lib/site.ts` is shown as "Last Updated" and written to sitemap.xml. Change it by hand when the wording changes.
+- **Accuracy rule:** the Privacy Policy describes the code. Before adding analytics, ads (AdSense also needs a certified consent tool for EEA/UK/Swiss visitors), cookies, forms, accounts, browser storage or another third party, update that text, the summary and highlight cards, the Terms and the About page.
+- **Style:** everything scoped to `.ph` (hero) or `.ft-page` / `.ft-` classes. Inter, the calculator colours, no scroll animation. `TocSpy` is the only client code; contents links work without it.
+- **Claims:** no government affiliation, team history, credentials or contact form.
+
+## Home Page Section Order
+Hero + calculator, "On this page" links, Common salaries, Tax slabs, FAQ, Explore calculators, Who we are, Official resources, Quran reflection, Need help, footer.
+- **Who we are (`WhoWeAreSection.tsx`):** one white card; list only things the site really does, no credentials or services.
+- **Need help (`HelpSection.tsx`):** a `mailto:` button to `site.contactEmail`. No form.
+- The warm Ayah card, these two sections and the extra space under the jump links are home only (`.fx-home`).
 
 ## Section A & B: Tax on Common Salaries & Income Tax Slabs Sections
 - **Placement:** Homepage (`app/page.tsx`) directly below the Hero / SingleYearCalculator and before `FaqSection`.
@@ -118,9 +141,9 @@ tests/
   - Citation: `"Surah Al-Ma'idah • 5:1"`. Theme of financial integrity, contracts, and fulfilling civic/employment obligations.
 
 ## Quran Reflection Section Architecture
-- **Placement:** Homepage (`app/page.tsx`) immediately below `ResourcesSection` and before the footer, set on `var(--page)` background.
+- **Placement:** Homepage (`app/page.tsx`) below `ResourcesSection` and above `HelpSection`.
 - **Content:** Surah Ibrahim (14:7) in Arabic (`لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ`) with `dir="rtl"` and `lang="ar"`, English translation ("If you are grateful, I will surely increase you."), and attribution badge (`Surah Ibrahim • 14:7`).
-- **Typography & Styling:** dark green card. Arabic uses self-hosted Amiri (`app/fonts/`, OFL licence beside it) through `next/font/local` with `preload: false`, with local Arabic fallbacks; bold, generous line-height for diacritics.
+- **Typography & Styling:** home uses `variant="warm"` (card `#FFF8ED`, border `#F0D7B0`, Arabic `#111111` at weight 400, translation `#36443D`; side by side from 860px, stacked below). The multi-year page keeps the dark green card. Arabic uses self-hosted Amiri (`app/fonts/`, OFL licence beside it) through `next/font/local` with `preload: false`, with local Arabic fallbacks; bold, generous line-height for diacritics.
 
 ## Section Spacing & Visual Rhythm
 - Calculator pages: set by `.fx-section` in `app/calculator-theme.css` (smaller padding from 760px down). Adjacent sections alternate between the soft background and the light green surface.
@@ -171,7 +194,7 @@ tests/
 - JSON-LD is serialised with `<` escaped (`app/components/seo/JsonLd.tsx`).
 
 ## SEO
-- All SEO text/settings: `lib/site.ts` and `lib/faqs.ts`. Builders: `lib/seo.ts`. Guide: `SEO.md`.
+- All SEO text/settings: `lib/site.ts` and `lib/faqs.ts` (the body text of the information pages is in their `page.tsx`). Builders: `lib/seo.ts`. Guide: `SEO.md`.
 - Per page: title, description, canonical, Open Graph/Twitter, JSON-LD (WebPage, WebApplication, FAQPage, BreadcrumbList). Site-wide: Organization + WebSite, robots, sitemap, manifest, icons.
 - One H1 per page (Hero), H2 for sections, H3 for cards/FAQ items.
 
