@@ -8,6 +8,8 @@ import { CtaBand } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages, site } from "@/lib/site";
 import { toolCategories } from "@/lib/tools-directory";
+import { officialSources as sources } from "@/lib/official-sources";
+import SourceMark from "@/app/components/info/SourceMark";
 
 /*
  * Describe only what the website really does: no founding story, team, credentials or partnerships.
@@ -140,23 +142,6 @@ const accuracy: Item[] = [
   },
 ];
 
-const sources = [
-  {
-    name: "Federal Board of Revenue",
-    text: "Official income tax information, notifications and publications.",
-    href: "https://www.fbr.gov.pk/",
-  },
-  {
-    name: "FBR IRIS portal",
-    text: "The FBR’s online system for registration and income tax returns.",
-    href: "https://iris.fbr.gov.pk/",
-  },
-  {
-    name: "Pakistan Code",
-    text: "Federal laws published by the Ministry of Law and Justice.",
-    href: "https://pakistancode.gov.pk/",
-  },
-];
 
 export default function AboutPage() {
   const page = pages.about;
@@ -370,9 +355,7 @@ export default function AboutPage() {
             {sources.map((source) => (
               <li key={source.href}>
                 <a href={source.href} target="_blank" rel="noreferrer noopener">
-                  <span className="ft-icon">
-                    <Icon name="book" size={22} />
-                  </span>
+                  <SourceMark id={source.id} />
                   <span>
                     <strong>{source.name}</strong>
                     <small>{source.text}</small>

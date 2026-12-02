@@ -21,8 +21,8 @@ export const calculatorPaths: string[] = [pages.home.path, pages.multiYear.path]
 const categoryTitle = (name: ToolCategory["name"]) =>
   name.charAt(0) + name.slice(1).toLowerCase();
 
-/** There is no separate tax guides index page, so "Tax Guides" opens the income tax guide. */
-const taxGuidesPath = "/tax-guides/income-tax-slabs";
+/** "Tax Guides" opens the guides index page. */
+const taxGuidesPath = pages.guides.path;
 
 export const mainNav: NavItem[] = [
   { type: "link", label: "Home", href: pages.home.path },

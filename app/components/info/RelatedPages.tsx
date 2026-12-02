@@ -11,6 +11,7 @@ const icons: Record<PageKey, IconName> = {
   home: "calculator",
   multiYear: "calendar",
   slabs: "chart",
+  guides: "book",
   guideSlabs: "book",
   guideDeductions: "book",
   guideFiling: "book",

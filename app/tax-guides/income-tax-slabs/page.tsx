@@ -171,12 +171,16 @@ export default function IncomeTaxSlabsGuidePage() {
   const page = pages.guideSlabs;
   return (
     <main id="main" className="ft-page">
-      <JsonLd data={infoPageJsonLd("guideSlabs", "Home")} />
+      <JsonLd data={infoPageJsonLd("guideSlabs", "Home", [], "guides")} />
       <PageHero
         eyebrow="Tax guide"
         title={page.h1}
         description={page.lead}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: pages.guides.navLabel, href: pages.guides.path },
+          { label: page.navLabel },
+        ]}
         updated={{ iso: pageDates.guideSlabs, label: longDate(pageDates.guideSlabs) }}
       />
       <LegalDocument sections={sections} label="Income tax slabs and system" />

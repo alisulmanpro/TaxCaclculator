@@ -51,6 +51,9 @@ export default function LearnMoreSection() {
             </span>
           </Link>
         </div>
+        <p className="learn-all">
+          <Link href={pages.guides.path}>Browse all tax guides</Link>
+        </p>
       </div>
     </section>
   );

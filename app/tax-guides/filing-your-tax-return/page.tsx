@@ -109,12 +109,16 @@ export default function FilingYourTaxReturnPage() {
   const page = pages.guideFiling;
   return (
     <main id="main" className="ft-page">
-      <JsonLd data={infoPageJsonLd("guideFiling", "Home")} />
+      <JsonLd data={infoPageJsonLd("guideFiling", "Home", [], "guides")} />
       <PageHero
         eyebrow="Tax guide"
         title={page.h1}
         description={page.lead}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: pages.guides.navLabel, href: pages.guides.path },
+          { label: page.navLabel },
+        ]}
         updated={{ iso: pageDates.guideFiling, label: longDate(pageDates.guideFiling) }}
         features={[
           { icon: "info", label: "An overview, not tax advice" },

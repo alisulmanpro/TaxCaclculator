@@ -23,6 +23,7 @@ export const pageDates = {
   contact: "2026-12-02",
   faqs: "2026-12-03",
   slabs: "2026-12-02",
+  guides: "2026-12-03",
   guideSlabs: "2026-12-02",
   guideDeductions: "2026-12-02",
   guideFiling: "2026-12-02",
@@ -79,6 +80,7 @@ export type PageKey =
   | "home"
   | "multiYear"
   | "slabs"
+  | "guides"
   | "guideSlabs"
   | "guideDeductions"
   | "guideFiling"
@@ -171,6 +173,18 @@ export const pages: Record<PageKey, PageSeo> = {
     keywords: ["Pakistan income tax slabs", "salaried tax slabs 2026-27", "FBR tax slabs", "tax slabs 2025-26"],
     sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.slabs },
     navLabel: "Income Tax Slabs",
+  },
+  guides: {
+    path: "/tax-guides",
+    title: "Pakistan Tax Guides: Slabs, Deductions and Filing",
+    description:
+      "Plain-English guides to income tax in Pakistan for salaried people: how slabs work, deductions and credits, and how to file your return, with links to official FBR sources.",
+    h1: "Pakistan Tax Guides",
+    lead: "Practical, plain-English guidance for understanding and filing income tax in Pakistan.",
+    socialImageText: "Pakistan tax guides in plain English",
+    keywords: ["Pakistan tax guides", "income tax guide Pakistan", "how to file tax return Pakistan", "salaried tax guide"],
+    sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.guides },
+    navLabel: "Tax Guides",
   },
   guideSlabs: {
     path: "/tax-guides/income-tax-slabs",

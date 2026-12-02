@@ -139,6 +139,8 @@ export function infoPageJsonLd(
   key: Exclude<PageKey, CalculatorKey>,
   homeCrumb: string = pages.home.navLabel,
   faqs: Faq[] = [],
+  /** A page between Home and this one in the breadcrumb (the three guides sit under "Tax Guides"). */
+  parent?: Exclude<PageKey, CalculatorKey>,
 ) {
   const page = pages[key];
   const url = absoluteUrl(page.path);
@@ -176,7 +178,17 @@ export function infoPageJsonLd(
         "@id": `${url}#breadcrumbs`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: homeCrumb, item: absoluteUrl(pages.home.path) },
-          { "@type": "ListItem", position: 2, name: page.navLabel, item: url },
+          ...(parent
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: pages[parent].navLabel,
+                  item: absoluteUrl(pages[parent].path),
+                },
+              ]
+            : []),
+          { "@type": "ListItem", position: parent ? 3 : 2, name: page.navLabel, item: url },
         ],
       },
     ],

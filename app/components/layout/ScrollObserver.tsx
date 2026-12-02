@@ -23,6 +23,9 @@ const INFO_BLOCKS = [
   ".ft-contact-card",
   ".ft-linkcards > li",
   ".ft-faq-group",
+  ".ft-glance-card",
+  ".ft-glance-faq",
+  ".ft-source-grid > li",
   ".ft-cta-inner",
 ].join(",");
 

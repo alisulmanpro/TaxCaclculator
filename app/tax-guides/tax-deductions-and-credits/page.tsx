@@ -119,12 +119,16 @@ export default function TaxDeductionsAndCreditsPage() {
   const page = pages.guideDeductions;
   return (
     <main id="main" className="ft-page">
-      <JsonLd data={infoPageJsonLd("guideDeductions", "Home")} />
+      <JsonLd data={infoPageJsonLd("guideDeductions", "Home", [], "guides")} />
       <PageHero
         eyebrow="Tax guide"
         title={page.h1}
         description={page.lead}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: pages.guides.navLabel, href: pages.guides.path },
+          { label: page.navLabel },
+        ]}
         updated={{ iso: pageDates.guideDeductions, label: longDate(pageDates.guideDeductions) }}
       />
       <LegalDocument sections={sections} label="Tax deductions and credits" />
