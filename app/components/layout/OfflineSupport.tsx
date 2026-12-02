@@ -29,22 +29,37 @@ export default function OfflineSupport() {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    // Saving the pages for offline use downloads about 1 MB in the background. Do it only after the page has
+    // finished loading and the browser is idle, and not for visitors who asked to save data or are on a slow network.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
+      .connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
+
     let cancelled = false;
-    navigator.serviceWorker
-      .register("/sw.js", { scope: "/" })
-      .then(() => navigator.serviceWorker.ready)
-      .then(() => {
-        if (cancelled || !navigator.onLine) return;
-        const warm = () => {
-          // The service worker saves this chunk the first time it is fetched.
-          void import("pdf-reports").catch(() => undefined);
-        };
-        if ("requestIdleCallback" in window) window.requestIdleCallback(warm, { timeout: 8000 });
-        else setTimeout(warm, 3000);
-      })
-      .catch(() => undefined);
+    const start = () => {
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/" })
+        .then(() => navigator.serviceWorker.ready)
+        .then(() => {
+          if (cancelled || !navigator.onLine) return;
+          const warm = () => {
+            // The service worker saves this chunk the first time it is fetched.
+            void import("pdf-reports").catch(() => undefined);
+          };
+          if ("requestIdleCallback" in window) window.requestIdleCallback(warm, { timeout: 8000 });
+          else setTimeout(warm, 3000);
+        })
+        .catch(() => undefined);
+    };
+    const whenIdle = () => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 10000 });
+      else setTimeout(start, 4000);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
     return () => {
       cancelled = true;
+      window.removeEventListener("load", whenIdle);
     };
   }, []);
 

@@ -14,7 +14,20 @@ test("pages: calculators, information pages and the sitemap itself are listed wi
   const entries = getPageEntries();
   assert.deepEqual(
     entries.map((e) => e.path),
-    ["/", "/multi-year-calculator", "/about", "/privacy-policy", "/terms-of-use", "/sitemap"],
+    [
+      "/",
+      "/multi-year-calculator",
+      "/income-tax-slabs",
+      "/tax-guides/income-tax-slabs",
+      "/tax-guides/tax-deductions-and-credits",
+      "/tax-guides/filing-your-tax-return",
+      "/faqs",
+      "/about",
+      "/contact",
+      "/privacy-policy",
+      "/terms-of-use",
+      "/sitemap",
+    ],
   );
   assert.ok(entries.every((e) => e.kind === "page" && e.url.startsWith("http") && e.title && e.description));
   assert.equal(entries[0].url.endsWith("/"), false); // home is the bare domain

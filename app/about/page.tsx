@@ -4,10 +4,8 @@ import JsonLd from "@/app/components/seo/JsonLd";
 import { Icon, type IconName } from "@/app/components/info/icons";
 import PageHero from "@/app/components/info/PageHero";
 import { CtaBand } from "@/app/components/info/parts";
-import TocSpy from "@/app/components/info/TocSpy";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages, site } from "@/lib/site";
-import { calculateTax, currency } from "@/lib/tax";
 import { toolCategories } from "@/lib/tools-directory";
 
 /*
@@ -134,46 +132,6 @@ const sources = [
   },
 ];
 
-/** Example figures for the hero picture, worked out by the same engine as the calculator. */
-const example = (() => {
-  const monthly = 200_000;
-  const income = monthly * 12;
-  const { tax } = calculateTax({ income, year: "2026" });
-  return { monthly, income, tax, net: income - tax, taxShare: (tax / income) * 100 };
-})();
-
-function ExampleCard() {
-  return (
-    <figure className="ft-mock">
-      <span className="ft-mock-tag">
-        <Icon name="info" size={15} />
-        Illustrative example
-      </span>
-      <dl>
-        <div>
-          <dt>Annual income</dt>
-          <dd>{currency(example.income)}</dd>
-        </div>
-        <div data-kind="tax">
-          <dt>Estimated tax</dt>
-          <dd>{currency(example.tax)}</dd>
-        </div>
-        <div data-kind="net">
-          <dt>Take-home income</dt>
-          <dd>{currency(example.net)}</dd>
-        </div>
-      </dl>
-      <div className="ft-mock-bar" aria-hidden="true">
-        <span />
-        <span style={{ width: `${example.taxShare}%` }} />
-      </div>
-      <figcaption>
-        Not your calculation. Sample: {currency(example.monthly)} a month in FY 2026–27, with no bonus or deductions.
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function AboutPage() {
   const page = pages.about;
   const tools = toolCategories.flatMap((category) => category.tools);
@@ -202,7 +160,6 @@ export default function AboutPage() {
           { icon: "user", label: "No account needed" },
           { icon: "calculator", label: "Calculated in your browser" },
         ]}
-        aside={<ExampleCard />}
       />
 
       <nav className="ft-jump" aria-label="On this page">
@@ -211,7 +168,7 @@ export default function AboutPage() {
           <ul>
             {jumpLinks.map((link) => (
               <li key={link.id}>
-                <a href={`#${link.id}`} data-toc="">
+                <a href={`#${link.id}`}>
                   {link.label}
                 </a>
               </li>
@@ -386,7 +343,6 @@ export default function AboutPage() {
           Explore Calculators
         </Link>
       </CtaBand>
-      <TocSpy />
     </main>
   );
 }

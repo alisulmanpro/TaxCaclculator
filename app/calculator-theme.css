@@ -15,10 +15,10 @@
   --forest: #0a3f30;
   --forest-line: #24594a;
   --orange: #f28c28; /* decoration only: not readable as text on light surfaces */
-  --orange-ink: #965000; /* "tax" text on light surfaces */
+  --orange-ink: #7d4300; /* "tax" text on light surfaces */
   --orange-soft: #fef4e8;
   --orange-line: #f3d3ab;
-  --orange-on-dark: #ffc27a;
+  --orange-on-dark: #ffe6c2;
   /* Surfaces */
   --page: #f4f7f5;
   --soft: #f4f7f5;
@@ -30,8 +30,8 @@
   /* Text */
   --ink: #24352e;
   --ink-2: #33473e;
-  --muted: #5d6d65;
-  --on-dark: #e6f0ea;
+  --muted: #3f5048;
+  --on-dark: #f1f7f3;
   --on-dark-muted: #bcd5c8;
   /* Older token names used by shared rules */
   --mint: #dcede3;
@@ -160,7 +160,7 @@ body:has(> main.fx-theme) {
 .fx-year-label {
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.08);
   color: #fff;
   font-size: 11.5px;
   font-weight: 700;
@@ -260,7 +260,7 @@ body:has(> main.fx-theme) {
 /* Alternate soft and light-green bands, whatever the order of sections on the page. */
 .fx-theme > .fx-section:nth-child(even of .fx-section) {
   background: var(--tint);
-  --muted: #52635a;
+  --muted: #3f5048;
 }
 .fx-split {
   display: grid;
@@ -722,7 +722,7 @@ body:has(> main.fx-theme) {
 }
 .tool-card-desc {
   margin-top: 4px;
-  color: #52635a;
+  color: #3f5048;
   font-size: 14.5px;
   line-height: 1.55;
 }
@@ -922,7 +922,7 @@ body:has(> main.fx-theme) {
 }
 .help-note {
   margin-top: 14px;
-  color: #52635a;
+  color: #3f5048;
   font-size: 14px;
   line-height: 1.6;
 }

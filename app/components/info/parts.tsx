@@ -1,4 +1,5 @@
 // Building blocks of the information pages (styles: info.css). All server components.
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { site } from "@/lib/site";
 import { Icon, type IconName } from "./icons";
@@ -62,5 +63,26 @@ export function ContactCta({ title, text }: { title: string; text: string }) {
       </a>
       <p className="ft-cta-email">{site.contactEmail}</p>
     </CtaBand>
+  );
+}
+
+/** A grid of links to other pages of the site, each with a short description. */
+export function LinkCards({ items }: { items: { href: string; title: string; text: string; icon: IconName }[] }) {
+  return (
+    <ul className="ft-linkcards">
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link href={item.href}>
+            <span className="ft-icon">
+              <Icon name={item.icon} size={22} />
+            </span>
+            <span className="ft-linkcard-text">
+              <strong>{item.title}</strong>
+              <span>{item.text}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

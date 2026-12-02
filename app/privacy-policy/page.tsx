@@ -408,13 +408,6 @@ const sections: DocSection[] = [
   },
 ];
 
-const summary = [
-  ["Where tax is calculated", "In your browser"],
-  ["Account or sign-up", "Not needed"],
-  ["Analytics or ad scripts", "None in the site’s code"],
-  ["Share links", "Contain your figures"],
-];
-
 const highlights: { icon: IconName; title: string; text: string; href: string; link: string }[] = [
   {
     icon: "calculator",
@@ -457,19 +450,6 @@ export default function PrivacyPolicyPage() {
         description={page.lead}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
         updated={{ iso: pageDates.privacy, label: longDate(pageDates.privacy) }}
-        aside={
-          <div className="ft-summary">
-            <dl>
-              {summary.map(([term, value]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p>A short summary. The full policy below applies.</p>
-          </div>
-        }
       />
 
       <section className="ft-band" data-tone="soft" aria-labelledby="at-a-glance">

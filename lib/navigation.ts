@@ -48,14 +48,14 @@ export const mainNav: NavItem[] = [
       {
         links: [
           { label: "Tax Guides", href: taxGuidesPath },
-          { label: "Tax Slabs", href: "/#tax-slabs" },
+          { label: "Tax Slabs", href: pages.slabs.path },
           { label: "Terms and Conditions", href: "/terms-of-use" },
           { label: "Privacy Policy", href: "/privacy-policy" },
         ],
       },
     ],
   },
-  { type: "link", label: "FAQ", href: "/#faqs", section: "faqs" },
+  { type: "link", label: "FAQ", href: pages.faqs.path },
   { type: "link", label: "About Us", href: "/about" },
   { type: "link", label: "Contact Us", href: "/contact" },
 ];
