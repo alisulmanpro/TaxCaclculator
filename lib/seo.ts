@@ -1,7 +1,7 @@
 // Builders for page <head> metadata and JSON-LD structured data.
 // All text comes from lib/site.ts and lib/faqs.ts — edit those, not this file.
 import type { Metadata } from "next";
-import { absoluteUrl, fullTitle, pages, site, type CalculatorKey, type PageKey } from "./site";
+import { absoluteUrl, fullTitle, pageDates, pages, site, type CalculatorKey, type PageKey } from "./site";
 import type { Faq } from "./faqs";
 
 /** Metadata for one page (title, description, canonical, social cards). */
@@ -49,6 +49,15 @@ export function siteJsonLd() {
         name: site.name,
         url: site.url,
         logo: { "@type": "ImageObject", url: `${site.url}/logo.png`, width: 720, height: 247 },
+        description:
+          "An independent website with free Pakistan salary income tax calculators and plain-language tax guides. It is not part of the FBR or the Government of Pakistan.",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: site.contactEmail,
+          availableLanguage: "English",
+        },
+        publishingPrinciples: absoluteUrl("/about#accuracy"),
         ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
       },
       {
@@ -133,6 +142,8 @@ export function infoPageJsonLd(
 ) {
   const page = pages[key];
   const url = absoluteUrl(page.path);
+  // The date the page text was last changed (lib/site.ts → pageDates); never generated automatically.
+  const modified = (pageDates as Record<string, string | undefined>)[key];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -157,6 +168,8 @@ export function infoPageJsonLd(
         description: page.description,
         inLanguage: site.language,
         isPartOf: { "@id": ids.website },
+        publisher: { "@id": ids.org },
+        ...(modified ? { dateModified: modified } : {}),
       },
       {
         "@type": "BreadcrumbList",

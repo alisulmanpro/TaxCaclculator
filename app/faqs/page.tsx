@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import PageHero from "@/app/components/info/PageHero";
 import { CtaBand } from "@/app/components/info/parts";
+import RelatedPages from "@/app/components/info/RelatedPages";
 import { generalTaxFaqs } from "@/lib/faqs";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
@@ -38,6 +39,11 @@ export default function FaqsPage() {
                 <details>
                   <summary>{faq.q}</summary>
                   <p>{faq.a}</p>
+                  {faq.more ? (
+                    <p className="ft-faq-more">
+                      <Link href={faq.more.href}>{faq.more.label}</Link>
+                    </p>
+                  ) : null}
                 </details>
               </li>
             ))}
@@ -48,6 +54,7 @@ export default function FaqsPage() {
           <Link href="/#faqs">salary tax calculator</Link> and <Link href="/multi-year-calculator">multi-year calculator</Link>.
         </p>
       </div>
+      <RelatedPages keys={["home", "multiYear", "guideSlabs", "guideFiling"]} sources />
       <CtaBand title="Still have a question?" text="Send us an email and tell us which calculator and fiscal year you are using.">
         <Link className="ft-cta-button" href="/contact">
           Contact Us

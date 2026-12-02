@@ -4,7 +4,8 @@
 
 import { TAX_RULES, type FiscalYear } from "./tax.ts";
 
-export type Faq = { q: string; a: string };
+/** `more` is an optional link shown under the answer (not part of the structured data). */
+export type Faq = { q: string; a: string; more?: { href: string; label: string } };
 
 const amount = (value: number) => value.toLocaleString("en-US");
 
@@ -111,18 +112,22 @@ export const generalTaxFaqs: Faq[] = [
   },
   {
     q: "What is a fiscal year and what is a tax year?",
+    more: { href: "/income-tax-slabs", label: "See the slabs for each fiscal year" },
     a: "Pakistan's fiscal year runs from 1 July to 30 June. The FBR names the tax year after the year in which the fiscal year ends, so 1 July 2026 to 30 June 2027 is tax year 2027. Salary earned in January belongs to the fiscal year that ends the following June.",
   },
   {
     q: "What are income tax slabs?",
+    more: { href: "/tax-guides/income-tax-slabs", label: "Read the guide to tax slabs" },
     a: "Slabs are income bands, each with its own rate. A rate applies only to the income that falls inside its band, so earning enough to reach a higher band does not put all of your income into the higher rate.",
   },
   {
     q: "Are the slabs different for salaried people?",
+    more: { href: "/income-tax-slabs", label: "See the salaried-person slabs" },
     a: "Yes. The Income Tax Ordinance has a separate rate schedule for salaried individuals, which applies when most of a person's taxable income is salary. Other income, such as business profit, follows other rules.",
   },
   {
     q: "How is tax on a salary worked out?",
+    more: { href: "/", label: "Open the salary tax calculator" },
     a: "Add up the salary for the fiscal year, including any bonus, to get the annual income. Then apply each slab to the part of the income inside it and add the results. Our salary tax calculator does these steps and shows the tax slab by slab.",
   },
   {
@@ -135,14 +140,17 @@ export const generalTaxFaqs: Faq[] = [
   },
   {
     q: "What is an NTN?",
+    more: { href: "/tax-guides/filing-your-tax-return", label: "Read how to file your return" },
     a: "An NTN is a National Tax Number, the number the FBR uses to identify a taxpayer. You register for it on the FBR's online portal, IRIS, which is also where income tax returns are filed.",
   },
   {
     q: "What is IRIS?",
+    more: { href: "/tax-guides/filing-your-tax-return", label: "Read how to file your return" },
     a: "IRIS is the FBR's online portal. Taxpayers use it to register, file returns, pay tax and see their records. Always use the FBR's own website to reach it.",
   },
   {
     q: "When is the deadline to file an individual income tax return?",
+    more: { href: "/tax-guides/filing-your-tax-return", label: "Read the filing guide" },
     a: "The FBR lists 30 September as the due date for an individual's return for the tax year that ended on 30 June. The FBR has said it grants extensions only in specific cases, so do not rely on one. Read the latest FBR notice before you file.",
   },
   {
@@ -151,14 +159,17 @@ export const generalTaxFaqs: Faq[] = [
   },
   {
     q: "What is the difference between a deduction, an exemption and a tax credit?",
+    more: { href: "/tax-guides/tax-deductions-and-credits", label: "Read the guide to deductions and credits" },
     a: "A deduction lowers the income that is taxed. An exemption removes some income from tax altogether. A credit lowers the tax itself. The relief you can claim depends on the law for that year. Our guide on tax deductions and credits explains the three terms.",
   },
   {
     q: "What is the difference between gross salary and take-home pay?",
+    more: { href: "/multi-year-calculator", label: "Compare years with the multi-year calculator" },
     a: "Gross salary is the amount before anything is taken off. Take-home pay is what reaches you after income tax and other deductions, such as a provident fund contribution. Our calculators show both.",
   },
   {
     q: "Is FindTaxCalculator an official FBR service?",
+    more: { href: "/about#accuracy", label: "How we keep information accurate" },
     a: "No. FindTaxCalculator is an independent website. It is not part of the FBR and does not file returns, give tax advice or hold your tax records. Its results are estimates, so check anything important with the FBR or a qualified adviser.",
   },
 ];

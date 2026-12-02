@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
 import PageHero from "@/app/components/info/PageHero";
+import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
@@ -121,6 +122,7 @@ export default function FilingYourTaxReturnPage() {
         ]}
       />
       <LegalDocument sections={sections} label="Filing your tax return" />
+      <RelatedPages keys={["guideDeductions", "slabs", "faqs", "home"]} sources />
       <CtaBand
         title="Know your estimate before you file"
         text="Use the calculator to estimate the tax on your salary, then compare it with your employer’s statement."

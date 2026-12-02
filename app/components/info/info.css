@@ -869,6 +869,21 @@
   color: #fff;
 }
 
+/* Small notes under link groups */
+.ft-related-sources,
+.ft-accuracy-note {
+  max-width: 70ch;
+  margin: 24px 0 0;
+  line-height: 1.7;
+}
+.ft-faq-more {
+  padding-top: 0;
+}
+.ft-faq-list details p.ft-faq-more {
+  margin-top: -6px;
+  font-weight: 600;
+}
+
 /* FAQ */
 .ft-faq {
   display: grid;

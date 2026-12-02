@@ -4,6 +4,7 @@ import Hero from "@/app/components/sections/Hero";
 import CalculationMethodSection from "@/app/components/sections/CalculationMethodSection";
 import FaqSection from "@/app/components/sections/FaqSection";
 import ExploreCalculatorsSection from "@/app/components/sections/ExploreCalculatorsSection";
+import LearnMoreSection from "@/app/components/sections/LearnMoreSection";
 import ResourcesSection from "@/app/components/sections/ResourcesSection";
 import QuranReflection from "@/app/components/sections/QuranReflection";
 import SectionNav from "@/app/components/sections/SectionNav";
@@ -27,6 +28,7 @@ export default function MultiYearPage() {
           { href: "#calculation-method", label: "Calculation method" },
           { href: "#faqs", label: "FAQs" },
           { href: "#explore-calculators", label: "Calculators" },
+          { href: "#learn-more", label: "Guides" },
           { href: "#resources", label: "Official resources" },
         ]}
       />
@@ -38,6 +40,7 @@ export default function MultiYearPage() {
         faqs={multiYearFaqs}
       />
       <ExploreCalculatorsSection />
+      <LearnMoreSection />
       <ResourcesSection
         tagline="OFFICIAL TAX REFERENCES"
         title="Official Pakistan Tax Resources"

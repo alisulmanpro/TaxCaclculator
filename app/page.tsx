@@ -6,6 +6,7 @@ import CommonSalariesSection from "@/app/components/sections/CommonSalariesSecti
 import TaxSlabsSection from "@/app/components/sections/TaxSlabsSection";
 import FaqSection from "@/app/components/sections/FaqSection";
 import ExploreCalculatorsSection from "@/app/components/sections/ExploreCalculatorsSection";
+import LearnMoreSection from "@/app/components/sections/LearnMoreSection";
 import WhoWeAreSection from "@/app/components/sections/WhoWeAreSection";
 import ResourcesSection from "@/app/components/sections/ResourcesSection";
 import QuranReflection from "@/app/components/sections/QuranReflection";
@@ -32,6 +33,7 @@ export default function Home() {
           { href: "#tax-slabs", label: "Tax slabs" },
           { href: "#faqs", label: "FAQs" },
           { href: "#explore-calculators", label: "Calculators" },
+          { href: "#learn-more", label: "Guides" },
           { href: "#resources", label: "Official resources" },
         ]}
       />
@@ -39,6 +41,7 @@ export default function Home() {
       <TaxSlabsSection />
       <FaqSection faqs={singleYearFaqs} />
       <ExploreCalculatorsSection />
+      <LearnMoreSection />
       <WhoWeAreSection />
       <ResourcesSection />
       <QuranReflection variant="warm" />

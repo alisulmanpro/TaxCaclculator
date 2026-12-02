@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
 import PageHero from "@/app/components/info/PageHero";
+import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
@@ -127,6 +128,7 @@ export default function TaxDeductionsAndCreditsPage() {
         updated={{ iso: pageDates.guideDeductions, label: longDate(pageDates.guideDeductions) }}
       />
       <LegalDocument sections={sections} label="Tax deductions and credits" />
+      <RelatedPages keys={["guideSlabs", "guideFiling", "home", "faqs"]} sources />
       <CtaBand
         title="Start with the slabs"
         text="See how the income tax slabs apply to your salary, then compare with any reliefs you may qualify for."

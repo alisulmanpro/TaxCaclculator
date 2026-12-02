@@ -699,6 +699,19 @@ body:has(> main.fx-theme) {
 .tool-card-content {
   flex: 1;
   min-width: 0;
+  display: block;
+}
+.tool-card-desc {
+  display: block;
+}
+.learn-grid {
+  max-width: 920px;
+}
+@media (min-width: 760px) {
+  .learn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
 }
 .tool-card-title-row {
   display: flex;
