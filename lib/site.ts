@@ -20,6 +20,12 @@ export const pageDates = {
   about: "2026-11-30",
   privacy: "2026-11-30",
   terms: "2026-11-30",
+  contact: "2026-12-02",
+  faqs: "2026-12-02",
+  slabs: "2026-12-02",
+  guideSlabs: "2026-12-02",
+  guideDeductions: "2026-12-02",
+  guideFiling: "2026-12-02",
 } as const;
 
 export const site = {
@@ -69,7 +75,19 @@ export const site = {
   officialResourcesLastReviewed: "14 November 2026",
 } as const;
 
-export type PageKey = "home" | "multiYear" | "about" | "privacy" | "terms" | "sitemap";
+export type PageKey =
+  | "home"
+  | "multiYear"
+  | "slabs"
+  | "guideSlabs"
+  | "guideDeductions"
+  | "guideFiling"
+  | "faqs"
+  | "about"
+  | "contact"
+  | "privacy"
+  | "terms"
+  | "sitemap";
 /** Pages that are calculators (they get WebApplication structured data). */
 export type CalculatorKey = "home" | "multiYear";
 
@@ -142,6 +160,66 @@ export const pages: Record<PageKey, PageSeo> = {
     appDescription:
       "Calculates Pakistan salary income tax across several salary periods, splitting each period by fiscal year and adding up gross, tax and net income.",
   },
+  slabs: {
+    path: "/income-tax-slabs",
+    title: "Pakistan Income Tax Slabs for Salaried Persons",
+    description:
+      "Salaried income tax slabs in Pakistan for every fiscal year from 2020–21 to 2026–27, with rates, income bands and surcharge rules as used by our calculators.",
+    h1: "Income Tax Slabs for Salaried Individuals",
+    lead: "The slab rates and income bands our calculators apply, for each fiscal year from 2020–21 to 2026–27.",
+    socialImageText: "Salaried income tax slabs, year by year",
+    keywords: ["Pakistan income tax slabs", "salaried tax slabs 2026-27", "FBR tax slabs", "tax slabs 2025-26"],
+    sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.slabs },
+    navLabel: "Income Tax Slabs",
+  },
+  guideSlabs: {
+    path: "/tax-guides/income-tax-slabs",
+    title: "Income Tax Slabs & System in Pakistan Explained",
+    description:
+      "How Pakistan's progressive income tax works for salaried people: slabs, tax years, the surcharge and a worked example, with links to the calculators.",
+    h1: "Income Tax Slabs & System",
+    lead: "How progressive slabs turn a salary into a tax figure, explained step by step with a worked example.",
+    socialImageText: "How progressive income tax slabs work",
+    keywords: ["how income tax slabs work Pakistan", "progressive tax Pakistan", "salaried person tax system"],
+    sitemap: { priority: 0.7, changeFrequency: "monthly", lastModified: pageDates.guideSlabs },
+    navLabel: "Income Tax Slabs & System",
+  },
+  guideDeductions: {
+    path: "/tax-guides/tax-deductions-and-credits",
+    title: "Tax Deductions & Credits for Salaried Persons in Pakistan",
+    description:
+      "What deductions, tax credits and exemptions can mean for a salaried person in Pakistan, how they differ, and what our calculators do and do not include.",
+    h1: "Tax Deductions & Credits",
+    lead: "Understand how deductions, credits and exemptions differ, and where to confirm the rules that apply to you.",
+    socialImageText: "Deductions, credits and exemptions explained",
+    keywords: ["tax credits Pakistan salaried", "tax deductions Pakistan", "tax rebate teacher Pakistan"],
+    sitemap: { priority: 0.7, changeFrequency: "monthly", lastModified: pageDates.guideDeductions },
+    navLabel: "Tax Deductions & Credits",
+  },
+  guideFiling: {
+    path: "/tax-guides/filing-your-tax-return",
+    title: "How to File Your Income Tax Return in Pakistan",
+    description:
+      "A step-by-step overview of filing an individual income tax return in Pakistan: registration on IRIS, documents to gather, the 30 September deadline and what to check.",
+    h1: "Filing Your Tax Return",
+    lead: "The main steps of filing an individual income tax return with the FBR, from registration to submission.",
+    socialImageText: "Filing your income tax return, step by step",
+    keywords: ["how to file income tax return Pakistan", "IRIS portal return", "FBR return deadline 30 September"],
+    sitemap: { priority: 0.7, changeFrequency: "monthly", lastModified: pageDates.guideFiling },
+    navLabel: "Filing Your Tax Return",
+  },
+  faqs: {
+    path: "/faqs",
+    title: "Frequently Asked Questions About Salary Tax Calculators",
+    description:
+      "Answers about our Pakistan salary tax calculators: tax slabs, take-home pay, comparing fiscal years, job changes and how the multi-year calculator works.",
+    h1: "Frequently Asked Questions",
+    lead: "Short answers about the salary tax calculators, the tax slabs they apply and how results are worked out.",
+    socialImageText: "Answers about salary tax and our calculators",
+    keywords: ["salary tax calculator FAQ", "Pakistan income tax questions", "take home salary Pakistan"],
+    sitemap: { priority: 0.6, changeFrequency: "monthly", lastModified: pageDates.faqs },
+    navLabel: "FAQs",
+  },
   about: {
     path: "/about",
     title: "About FindTaxCalculator | Pakistan Income Tax Calculators",
@@ -155,6 +233,18 @@ export const pages: Record<PageKey, PageSeo> = {
     keywords: ["about FindTaxCalculator", "Pakistan income tax calculators", "salary tax Pakistan"],
     sitemap: { priority: 0.5, changeFrequency: "yearly", lastModified: pageDates.about },
     navLabel: "About Us",
+  },
+  contact: {
+    path: "/contact",
+    title: "Contact Us",
+    description:
+      "Contact FindTaxCalculator by email with questions about the calculators, a figure that looks wrong, or suggestions. Please do not send personal tax documents.",
+    h1: "Contact Us",
+    lead: "Questions about a calculator, a figure that looks wrong or an idea for improving the site? Send us an email.",
+    socialImageText: "Questions or feedback? Email us",
+    keywords: ["contact FindTaxCalculator", "tax calculator feedback"],
+    sitemap: { priority: 0.4, changeFrequency: "yearly", lastModified: pageDates.contact },
+    navLabel: "Contact Us",
   },
   privacy: {
     path: "/privacy-policy",

@@ -13,7 +13,20 @@ const CACHE_VERSION = "v1";
 const CACHE = `tax-calculator-${CACHE_VERSION}`;
 
 // Pages saved on install. Add every new page with real content here.
-const PAGES = ["/", "/multi-year-calculator", "/about", "/privacy-policy", "/terms-of-use", "/sitemap"];
+const PAGES = [
+  "/",
+  "/multi-year-calculator",
+  "/income-tax-slabs",
+  "/tax-guides/income-tax-slabs",
+  "/tax-guides/tax-deductions-and-credits",
+  "/tax-guides/filing-your-tax-return",
+  "/faqs",
+  "/about",
+  "/contact",
+  "/privacy-policy",
+  "/terms-of-use",
+  "/sitemap",
+];
 // Small files the pages and the PDF need.
 const FILES = ["/logo.png", "/icon.png", "/apple-icon.png", "/manifest.webmanifest"];
 

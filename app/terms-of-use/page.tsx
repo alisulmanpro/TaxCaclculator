@@ -292,27 +292,6 @@ const sections: DocSection[] = [
   },
 ];
 
-/** Decorative: a document with a few ticked lines. */
-function DocumentArt() {
-  return (
-    <svg className="ft-doc-art" viewBox="0 0 340 250" aria-hidden="true" focusable="false">
-      <rect x="62" y="30" width="200" height="206" rx="16" fill="#ffffff" opacity="0.12" transform="rotate(7 162 133)" />
-      <rect x="64" y="16" width="200" height="218" rx="16" fill="#ffffff" />
-      <rect x="90" y="44" width="92" height="12" rx="6" fill="#0f5c45" />
-      <rect x="90" y="66" width="146" height="7" rx="3.5" fill="#dce7e0" />
-      {[100, 134, 168].map((y) => (
-        <g key={y}>
-          <circle cx="101" cy={y + 6} r="11" fill="#eaf3ee" />
-          <path d={`M96 ${y + 6}l3.5 3.5 6.5-7`} fill="none" stroke="#0f5c45" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="122" y={y} width="114" height="7" rx="3.5" fill="#c9ddd1" />
-          <rect x="122" y={y + 13} width="76" height="6" rx="3" fill="#dce7e0" />
-        </g>
-      ))}
-      <rect x="90" y="206" width="70" height="7" rx="3.5" fill="#f28c28" />
-    </svg>
-  );
-}
-
 export default function TermsOfUsePage() {
   const page = pages.terms;
   return (
@@ -329,8 +308,6 @@ export default function TermsOfUsePage() {
           { icon: "scale", label: "Not tax or legal advice" },
           { icon: "info", label: "Independent of the FBR" },
         ]}
-        aside={<DocumentArt />}
-        decorativeAside
       />
 
       <LegalDocument sections={sections} label="Terms of Use" />

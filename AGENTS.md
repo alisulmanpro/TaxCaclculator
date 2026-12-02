@@ -23,14 +23,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 app/
   layout.tsx, page.tsx, not-found.tsx, robots.ts, sitemap.ts, manifest.ts, opengraph-image.tsx
   multi-year-calculator/page.tsx (+ opengraph-image.tsx)
-  about/, terms-of-use/, privacy-policy/ (page.tsx + opengraph-image.tsx), contact/page.tsx, blog/page.tsx
+  about/, terms-of-use/, privacy-policy/ (page.tsx + opengraph-image.tsx), income-tax-slabs/, faqs/, contact/, blog/ (page.tsx)
   tax-guides/
     income-tax-slabs/page.tsx, tax-deductions-and-credits/page.tsx, filing-your-tax-return/page.tsx
   components/
     calculator/  SingleYearCalculator, MultiYearCalculator, charts, ui, pdf/reports, calculator.css
     layout/      Header, Footer, CurrentYear, Logo, NavLinks, OfflineSupport, ScrollObserver, RiseOnScroll
-    sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, WhoWeAreSection, HelpSection, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, TaxSlabsSection, ExploreCalculatorsSection, PlaceholderPage
-    info/        PageHero, LegalDocument, TocSpy, parts, icons, info.css, page-hero.css
+    sections/    Hero, SectionHeader, DataSectionHeader, HomeHeroIntro, SectionNav, WhoWeAreSection, HelpSection, FaqSection, HowItWorks, CalculationMethodSection, ResourcesSection, QuranReflection, CommonSalariesSection, TaxSlabsSection, ExploreCalculatorsSection
+    info/        PageHero, LegalDocument, parts, icons, info.css, page-hero.css
     seo/         JsonLd
     sitemap/     SitemapBrowser, QrDialog, icons, sitemap.css
 lib/  tax.ts, salary-history.ts, format.ts, share.ts, site.ts, content.ts, faqs.ts, seo.ts, og.tsx, tools-directory.ts, navigation.ts
@@ -39,7 +39,8 @@ tests/
 
 ## Routes
 - `/`: Single Year calculator. `/multi-year-calculator`: Multi-Year calculator. The mode tabs are real links.
-- `/about`, `/terms-of-use`, `/privacy-policy`: Informational & legal pages (see "Information Pages"). `/contact`, `/blog`: placeholders.
+- `/about`, `/terms-of-use`, `/privacy-policy`, `/contact`, `/faqs`, `/income-tax-slabs`: information pages (see "Information Pages"). `/blog`: says there are no posts yet, is `noindex` and stays out of sitemap.xml until `posts` in `lib/content.ts` has entries (then drop `robots` there).
+- `/income-tax-slabs` shows the rate tables read from `lib/tax.ts`; the guide `/tax-guides/income-tax-slabs` explains how the system works. Keep them different so they do not duplicate each other.
 - `/tax-guides/income-tax-slabs`, `/tax-guides/tax-deductions-and-credits`, `/tax-guides/filing-your-tax-return`: Tax guide pages.
 - `/sitemap`: visitor sitemap (WordPress-style Pages / Posts). Data: `getContentGroups()` in `lib/content.ts` (pages from `lib/site.ts`, posts from `posts` there). **The Posts tab is only rendered when `posts` is not empty.** Each entry: Open, Copy link, QR dialog (`qrcode` package, made in the browser; copy image / download PNG / copy link). `app/sitemap.ts` (sitemap.xml) reads the same data. New page → add to `PAGES` in `public/sw.js` for offline use.
 - All pages are statically prerendered. Calculator state is client-side only.
@@ -56,7 +57,7 @@ tests/
 ## Calculator Pages Design (`/` and `/multi-year-calculator`)
 - **Scope:** only these two routes use this design. Global CSS stays loaded after client-side navigation, so every rule in `app/calculator-theme.css` is scoped to `.fx-theme` (the page's `<main>`), `.fx-` classes, or `body:has(> main.fx-theme)`.
 - **Header / footer:** one `Header` and one `Footer` on every page, styled in `app/chrome.css`. The footer has no newsletter or email form; list only links and contact details that exist (`lib/site.ts`). Footer column titles are H2.
-- **Colors:** green `#0F5C45`, orange `#F28C28` (decoration only; orange text uses `#965000`), soft background `#F4F7F5`, light green surface `#EAF3EE`, text `#24352E`, secondary `#64746C` family, borders `#DCE7E0`. Tax figures orange, take-home green, always with a text label. Footer is dark green.
+- **Colors:** green `#0F5C45`, orange `#F28C28` (decoration only; orange text uses `#7D4300`), soft background `#F4F7F5`, light green surface `#EAF3EE`, text `#24352E`, secondary `#3F5048`, borders `#DCE7E0`. Tax figures orange, take-home green, always with a text label. Footer is dark green.
 - **Layout:** `.fx-wrap` (1120px) for every block; sections are `.fx-section` with alternating tints; `SectionHeader` for headings (side rail from 1000px with `.fx-split`).
 - **Type:** Inter only. Sentence-level hierarchy via `.fx-title` / `.fx-lead`; inputs at least 52px high.
 - **Motion:** one hero entrance, one reveal per section (`.scroll-reveal` on the section's wrapper, not on each card), short hover/open transitions. All inside `prefers-reduced-motion: no-preference`. Exception: the two home table sections raise their pieces one at a time as you scroll (`.fx-rise` + `RiseOnScroll.tsx`).
@@ -65,17 +66,20 @@ tests/
 ## Main Navigation (`NavLinks.tsx`, `lib/navigation.ts`, styles in `app/chrome.css`)
 - **Items, in order, and no others:** Home, Calculators (dropdown only), Tax Guides (link plus dropdown), FAQ, About Us, Contact Us.
 - **Calculators dropdown:** "All Tax Calculators" (`/#explore-calculators`), then every category and tool of `lib/tools-directory.ts`.
-- **Tax Guides dropdown:** Tax Guides, Tax Slabs (`/#tax-slabs`), Terms and Conditions, Privacy Policy. There is no `/tax-guides` index page; the label opens `/tax-guides/income-tax-slabs`.
-- **FAQ:** the `#faqs` section of the calculator page you are on, otherwise `/#faqs`.
+- **Tax Guides dropdown:** Tax Guides, Tax Slabs (`/income-tax-slabs`), Terms and Conditions, Privacy Policy. There is no `/tax-guides` index page; the label opens `/tax-guides/income-tax-slabs`.
+- **FAQ:** the `/faqs` page. (The home and multi-year pages keep their own `#faqs` section.)
 - **Behaviour:** disclosure pattern (`aria-expanded`, no `role="menu"`). Opens on click, Enter, Space or arrow keys; one open at a time; closes on Escape, outside press, navigation and (menu bar only) tabbing away. Below 920px it is a toggled panel with expanding groups. All links are in the server HTML.
 - `tests/navigation.test.ts` fails if a menu link has no page or section.
 
-## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`)
-- **Hero:** every information page starts with `PageHero` (`app/components/info/PageHero.tsx`): eyebrow, title, description, breadcrumbs, and optionally the update date, actions, feature points and an aside. Reuse it for new information pages. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
-- **Legal documents:** pass `sections` (id, title, icon, body) to `LegalDocument`; numbering and both tables of contents follow the array. Keep ids stable.
+## Information Pages (`/privacy-policy`, `/terms-of-use`, `/about`, `/contact`, `/faqs`, `/income-tax-slabs`, tax guides)
+- **Hero:** every information page and the 404 page start with `PageHero` (`app/components/info/PageHero.tsx`): a light hero in the calculator colours with eyebrow pill, title, description, breadcrumbs, and optionally the update date, actions and feature points. No background pattern, aside card or script. Reuse it for new information pages. Breadcrumb names must match `infoPageJsonLd(key, "Home")`.
+- **Documents:** pass `sections` (id, title, body) to `LegalDocument`; numbering and the contents list follow the array (`numbered={false}` for sections that are not a sequence). Keep ids stable. `LinkCards` lists links to other pages.
 - **Dates:** `pageDates` in `lib/site.ts` is shown as "Last Updated" and written to sitemap.xml. Change it by hand when the wording changes.
 - **Accuracy rule:** the Privacy Policy describes the code. Before adding analytics, ads (AdSense also needs a certified consent tool for EEA/UK/Swiss visitors), cookies, forms, accounts, browser storage or another third party, update that text, the summary and highlight cards, the Terms and the About page.
-- **Style:** everything scoped to `.ph` (hero) or `.ft-page` / `.ft-` classes. Inter, the calculator colours, no scroll animation. `TocSpy` is the only client code; contents links work without it.
+- **Style:** everything scoped to `.ph` (hero) or `.ft-page` / `.ft-` classes. Inter, the calculator colours, no scroll animation and no client code: these pages are server-rendered HTML.
+- **Contrast:** body and secondary text are at least 7:1 on their background (muted text `#3F5048`, orange text `#7D4300`). Check with a computed-contrast scan before lightening a grey.
+- **Tax guides** state no percentages, caps or penalty amounts that are not in `lib/tax.ts` or checked against the law or the FBR; they point to the official sources instead.
+- **404:** `app/not-found.tsx`, `noindex`, links to the main pages.
 - **Claims:** no government affiliation, team history, credentials or contact form.
 
 ## Home Page Section Order

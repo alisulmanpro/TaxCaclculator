@@ -1,234 +1,141 @@
-/* PageHero (app/components/info/PageHero.tsx): the green introduction of the information pages. */
+/*
+ * Introduction of the information pages (PageHero). Light, like the calculator pages' hero:
+ * no background image, no pattern, no script. Scoped to .ph.
+ */
 .ph {
-  --ph-green: #0f5c45;
-  --ph-orange: #f28c28;
-  --ph-orange-text: #ffc27a;
-  --ph-soft: #dcebe3;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--ph-green);
-  color: #fff;
-  font-family: var(--font-body);
-}
-/* Squared paper pattern, fading out towards the bottom, with one soft light in the top corner. */
-.ph[data-background="grid"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 44px 44px;
-  background-position: center top;
-  -webkit-mask-image: linear-gradient(180deg, #000 20%, rgba(0, 0, 0, 0.25));
-  mask-image: linear-gradient(180deg, #000 20%, rgba(0, 0, 0, 0.25));
-}
-.ph[data-background="grid"]::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -220px;
-  right: -140px;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(143, 221, 187, 0.2), transparent);
+  padding: 24px 0 44px;
+  border-bottom: 1px solid #d3e4da;
+  background: #eaf3ee;
+  color: #24352e;
 }
 .ph-wrap {
   width: min(100% - 48px, 1120px);
   margin-inline: auto;
-  padding: 24px 0 48px;
 }
-.ph a:focus-visible {
-  outline-color: #fff;
-}
-
 .ph-crumbs ol {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  margin: 0;
+  gap: 4px 8px;
+  margin: 0 0 28px;
   padding: 0;
   list-style: none;
   font-size: 14px;
 }
-.ph-crumbs li {
-  display: flex;
-  align-items: center;
-  min-height: 32px;
-}
 .ph-crumbs li + li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin: 0 12px;
-  border-top: 1.5px solid #a9cabb;
-  border-right: 1.5px solid #a9cabb;
-  transform: rotate(45deg);
+  content: "/";
+  margin-right: 8px;
+  color: #3f5048;
 }
 .ph-crumbs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--ph-soft);
-  text-decoration: none;
-}
-.ph-crumbs a:hover {
-  color: #fff;
-  text-decoration: underline;
+  display: inline-block;
+  padding: 4px 0;
+  color: #0f5c45;
+  font-weight: 600;
   text-underline-offset: 3px;
 }
 .ph-crumbs span {
+  color: #24352e;
   font-weight: 600;
 }
-
-.ph-grid {
-  display: grid;
-  gap: 36px;
-  margin-top: 28px;
-}
-.ph-text {
-  min-width: 0;
+.ph-wrap > .ph-eyebrow:first-child {
+  margin-top: 8px;
 }
 .ph-eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 14px;
-  color: var(--ph-orange-text);
-  font-size: 12.5px;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f5c45;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 .ph-eyebrow::before {
   content: "";
-  flex: none;
-  width: 28px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--ph-orange);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f28c28;
 }
 .ph h1 {
-  max-width: 19ch;
+  max-width: 17em;
   margin: 0;
-  font-family: var(--font-body);
-  font-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  color: #111;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.028em;
   line-height: 1.12;
   text-wrap: balance;
 }
 .ph-description {
-  max-width: 58ch;
+  max-width: 40em;
   margin: 16px 0 0;
-  color: var(--ph-soft);
-  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  line-height: 1.65;
-}
-.ph-updated {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 22px 0 0;
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  background: rgba(6, 45, 33, 0.35);
-  font-size: 14px;
-  font-weight: 600;
-}
-.ph-updated svg {
-  color: var(--ph-orange-text);
+  color: #33473e;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 .ph-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 .ph .ph-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 12px 22px;
-  border: 1px solid #fff;
+  padding: 11px 22px;
+  border: 2px solid #0f5c45;
   border-radius: 10px;
-  background: #fff;
-  color: var(--ph-green);
-  font-size: 15.5px;
+  background: #0f5c45;
+  color: #fff;
   font-weight: 700;
   text-decoration: none;
 }
 .ph .ph-button:hover {
-  background: #eaf3ee;
-  color: #0a3f30;
+  border-color: #0a4735;
+  background: #0a4735;
+  color: #fff;
 }
 .ph .ph-button-ghost {
-  border-color: rgba(255, 255, 255, 0.55);
   background: transparent;
-  color: #fff;
+  color: #0f5c45;
 }
 .ph .ph-button-ghost:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: #fff;
+  color: #0a3f30;
 }
-.ph-features {
+.ph-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 26px;
-  margin: 28px 0 0;
-  padding: 18px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  gap: 10px 24px;
+  margin: 24px 0 0;
+  padding: 0;
   list-style: none;
+  color: #24352e;
   font-size: 14.5px;
-  font-weight: 550;
+  font-weight: 600;
 }
-.ph-features li {
-  display: flex;
+.ph-facts li {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
 }
-.ph-features svg {
+.ph-facts svg {
   flex: none;
-  color: var(--ph-orange-text);
+  color: #0f5c45;
 }
-.ph-aside {
-  min-width: 0;
+.ph :focus-visible {
+  outline-color: #0f5c45;
 }
-.ph-aside-decor {
-  display: none;
-}
-
 @media (min-width: 960px) {
-  .ph-wrap {
-    padding: 28px 0 64px;
-  }
-  .ph-grid {
-    margin-top: 36px;
-  }
-  .ph-grid[data-aside] {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 56px;
-  }
-  .ph-aside {
-    justify-self: end;
-    width: 100%;
-    max-width: 420px;
-  }
-  .ph-aside-decor {
-    display: block;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ph .ph-button {
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  .ph {
+    padding: 28px 0 56px;
   }
 }

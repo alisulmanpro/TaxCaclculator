@@ -17,11 +17,11 @@ const officialPortals = [
 const usefulLinks = [
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
-  { label: "FAQs", href: "/#faqs" },
+  { label: "FAQs", href: pages.faqs.path },
   { label: "Blog", href: "/blog" },
   { label: "Terms of Use", href: "/terms-of-use" },
   { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Income Tax Slabs", href: "/#tax-slabs" },
+  { label: "Income Tax Slabs", href: pages.slabs.path },
   { label: pages.sitemap.navLabel, href: pages.sitemap.path },
 ];
 
@@ -89,12 +89,6 @@ export default function Footer() {
               <div>
                 <dt>Service Area</dt>
                 <dd>All Pakistan Provinces</dd>
-              </div>
-              <div>
-                <dt>Support</dt>
-                <dd>
-                  <Link href="/contact">Contact page</Link>
-                </dd>
               </div>
             </dl>
           </div>
