@@ -935,6 +935,10 @@ body:has(> main.fx-theme) {
 /* ───────────────────────────────────────── Quran reflection ───────────────────────────────────────── */
 .quran-reflection {
   padding-block: 56px 64px;
+  /* Below the fold: the browser skips it until it is close to the screen, so the Arabic font (about 100 KB)
+     is not downloaded during the first load. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 .quran-card {
   display: flex;
@@ -1243,9 +1247,7 @@ body:has(> main.fx-theme) {
     opacity: 0;
     transform: translateY(28px);
   }
-  .fx-hero-grid {
-    animation: fade-up 0.45s var(--ease-out) backwards;
-  }
+  /* The hero text is the first thing painted (LCP), so it is not animated in from opacity 0. */
   .fx-jump a,
   .who-cta,
   .help-button,

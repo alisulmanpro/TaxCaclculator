@@ -210,13 +210,13 @@ export const pages: Record<PageKey, PageSeo> = {
   },
   faqs: {
     path: "/faqs",
-    title: "Frequently Asked Questions About Salary Tax Calculators",
+    title: "Pakistan Income Tax FAQs: Slabs, Returns and NTN",
     description:
-      "Answers about our Pakistan salary tax calculators: tax slabs, take-home pay, comparing fiscal years, job changes and how the multi-year calculator works.",
+      "Plain answers to common questions about income tax in Pakistan: tax slabs, fiscal year, salary tax, NTN, IRIS, the 30 September return deadline and take-home pay.",
     h1: "Frequently Asked Questions",
-    lead: "Short answers about the salary tax calculators, the tax slabs they apply and how results are worked out.",
-    socialImageText: "Answers about salary tax and our calculators",
-    keywords: ["salary tax calculator FAQ", "Pakistan income tax questions", "take home salary Pakistan"],
+    lead: "Plain answers to common questions about income tax in Pakistan, for salaried people.",
+    socialImageText: "Pakistan income tax questions, answered",
+    keywords: ["Pakistan income tax FAQ", "what is NTN Pakistan", "salary tax questions Pakistan", "FBR return deadline"],
     sitemap: { priority: 0.6, changeFrequency: "monthly", lastModified: pageDates.faqs },
     navLabel: "FAQs",
   },

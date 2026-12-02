@@ -4,6 +4,29 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /**
+ * Blocks of the information pages (.ft-page) that rise into place as they are scrolled to. They are tagged here, so
+ * the pages stay plain server HTML: without JavaScript, or with reduced motion, nothing is hidden.
+ */
+const INFO_BLOCKS = [
+  ".ft-toc",
+  ".ft-section",
+  ".ft-band-head",
+  ".ft-why",
+  ".ft-challenges > li",
+  ".ft-cards > li",
+  ".ft-principles > li",
+  ".ft-tools > li",
+  ".ft-steps > li",
+  ".ft-sources",
+  ".ft-highlights > li",
+  ".ft-callout",
+  ".ft-contact-card",
+  ".ft-linkcards > li",
+  ".ft-faq-group",
+  ".ft-cta-inner",
+].join(",");
+
+/**
  * Lightweight, accessible scroll observer.
  * - Triggers gentle entrance transitions once per section/card.
  * - Disconnects / unobserves elements once revealed (no re-hiding on scroll).
@@ -19,6 +42,14 @@ export default function ScrollObserver() {
     if (!("IntersectionObserver" in window)) return;
 
     document.documentElement.classList.add("js-reveal-ready");
+
+    // Information pages: tag their blocks; items of one list follow each other with a short delay.
+    document.querySelectorAll<HTMLElement>(`.ft-page :is(${INFO_BLOCKS})`).forEach((el) => {
+      if (el.classList.contains("scroll-reveal")) return;
+      el.classList.add("scroll-reveal");
+      const index = el.parentElement && el.tagName === "LI" ? Array.from(el.parentElement.children).indexOf(el) : 0;
+      if (index > 0) el.style.setProperty("--reveal-delay", `${Math.min(index, 5) * 70}ms`);
+    });
 
     const targets = document.querySelectorAll<HTMLElement>(".scroll-reveal");
 

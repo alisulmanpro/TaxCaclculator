@@ -93,3 +93,72 @@ export const multiYearFaqs: Faq[] = [
     a: "Within each fiscal year, salary and regular bonuses are added up to give annual taxable income, and that year's progressive rates are applied to it. Monthly deductions are then subtracted, together with the tax, to estimate your take-home pay; they do not reduce the taxable income.",
   },
 ];
+
+/**
+ * General questions about income tax in Pakistan, shown on the FAQs page (/faqs). They name no rate, amount,
+ * form number or penalty, because those change every year. The calculators' own questions (above) stay on the
+ * calculator pages. Facts match the tax guides: fiscal year 1 July – 30 June, the FBR's 30 September due date
+ * for individuals, registration and returns on IRIS.
+ */
+export const generalTaxFaqs: Faq[] = [
+  {
+    q: "What is income tax in Pakistan?",
+    a: "Income tax is a tax on the income a person earns in a year. It is charged under the Income Tax Ordinance, 2001, and collected by the Federal Board of Revenue (FBR). Salary, business profit, rent and some other income are taxed under different rules.",
+  },
+  {
+    q: "Who pays income tax on a salary?",
+    a: "A salaried person pays tax on the part of the year's salary that falls above the first, 0% slab. The slabs are set each year by the Finance Act, so whether you pay tax, and how much, depends on your annual salary and on the fiscal year.",
+  },
+  {
+    q: "What is a fiscal year and what is a tax year?",
+    a: "Pakistan's fiscal year runs from 1 July to 30 June. The FBR names the tax year after the year in which the fiscal year ends, so 1 July 2026 to 30 June 2027 is tax year 2027. Salary earned in January belongs to the fiscal year that ends the following June.",
+  },
+  {
+    q: "What are income tax slabs?",
+    a: "Slabs are income bands, each with its own rate. A rate applies only to the income that falls inside its band, so earning enough to reach a higher band does not put all of your income into the higher rate.",
+  },
+  {
+    q: "Are the slabs different for salaried people?",
+    a: "Yes. The Income Tax Ordinance has a separate rate schedule for salaried individuals, which applies when most of a person's taxable income is salary. Other income, such as business profit, follows other rules.",
+  },
+  {
+    q: "How is tax on a salary worked out?",
+    a: "Add up the salary for the fiscal year, including any bonus, to get the annual income. Then apply each slab to the part of the income inside it and add the results. Our salary tax calculator does these steps and shows the tax slab by slab.",
+  },
+  {
+    q: "Does my employer deduct tax from my salary?",
+    a: "Employers withhold income tax from salaries as the law requires and pass it to the FBR. The amount withheld is an advance payment. The final tax for the year is settled when the return is filed.",
+  },
+  {
+    q: "Do I still need to file a return if tax is deducted from my salary?",
+    a: "Withholding does not by itself take the place of a return. Who must file is set by law and by FBR notices, and the rules change, so check the latest FBR notice or ask a qualified adviser about your case.",
+  },
+  {
+    q: "What is an NTN?",
+    a: "An NTN is a National Tax Number, the number the FBR uses to identify a taxpayer. You register for it on the FBR's online portal, IRIS, which is also where income tax returns are filed.",
+  },
+  {
+    q: "What is IRIS?",
+    a: "IRIS is the FBR's online portal. Taxpayers use it to register, file returns, pay tax and see their records. Always use the FBR's own website to reach it.",
+  },
+  {
+    q: "When is the deadline to file an individual income tax return?",
+    a: "The FBR lists 30 September as the due date for an individual's return for the tax year that ended on 30 June. The FBR has said it grants extensions only in specific cases, so do not rely on one. Read the latest FBR notice before you file.",
+  },
+  {
+    q: "What happens if I file my return late?",
+    a: "Filing late can bring penalties and late-filer status, which has further consequences. The exact amounts and effects are set by law and change, so check them on the FBR website.",
+  },
+  {
+    q: "What is the difference between a deduction, an exemption and a tax credit?",
+    a: "A deduction lowers the income that is taxed. An exemption removes some income from tax altogether. A credit lowers the tax itself. The relief you can claim depends on the law for that year. Our guide on tax deductions and credits explains the three terms.",
+  },
+  {
+    q: "What is the difference between gross salary and take-home pay?",
+    a: "Gross salary is the amount before anything is taken off. Take-home pay is what reaches you after income tax and other deductions, such as a provident fund contribution. Our calculators show both.",
+  },
+  {
+    q: "Is FindTaxCalculator an official FBR service?",
+    a: "No. FindTaxCalculator is an independent website. It is not part of the FBR and does not file returns, give tax advice or hold your tax records. Its results are estimates, so check anything important with the FBR or a qualified adviser.",
+  },
+];

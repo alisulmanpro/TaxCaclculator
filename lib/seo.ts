@@ -126,12 +126,29 @@ export function pageJsonLd(key: CalculatorKey, faqs: Faq[]) {
  * WebPage + BreadcrumbList for a plain information page. `homeCrumb` is the name of the first
  * breadcrumb; pass the same text the page shows.
  */
-export function infoPageJsonLd(key: Exclude<PageKey, CalculatorKey>, homeCrumb: string = pages.home.navLabel) {
+export function infoPageJsonLd(
+  key: Exclude<PageKey, CalculatorKey>,
+  homeCrumb: string = pages.home.navLabel,
+  faqs: Faq[] = [],
+) {
   const page = pages[key];
   const url = absoluteUrl(page.path);
   return {
     "@context": "https://schema.org",
     "@graph": [
+      ...(faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,

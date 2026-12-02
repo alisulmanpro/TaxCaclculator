@@ -26,8 +26,8 @@ export type PageHeroProps = {
 };
 
 /**
- * The light introduction shared by the information pages. It uses the calculator pages' colours and
- * has no background image or script. Server-rendered.
+ * The introduction shared by the information pages: a plain green band with white text. It has no background
+ * image, pattern or script. Server-rendered.
  */
 export default function PageHero({ eyebrow, title, description, breadcrumbs, updated, actions, features }: PageHeroProps) {
   return (
@@ -36,9 +36,16 @@ export default function PageHero({ eyebrow, title, description, breadcrumbs, upd
         {breadcrumbs?.length ? (
           <nav className="ph-crumbs" aria-label="Breadcrumb">
             <ol>
-              {breadcrumbs.map((crumb) => (
+              {breadcrumbs.map((crumb, index) => (
                 <li key={crumb.label}>
-                  {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
+                  {crumb.href ? (
+                    <Link href={crumb.href}>
+                      {index === 0 ? <Icon name="home" size={15} /> : null}
+                      {crumb.label}
+                    </Link>
+                  ) : (
+                    <span aria-current="page">{crumb.label}</span>
+                  )}
                 </li>
               ))}
             </ol>
