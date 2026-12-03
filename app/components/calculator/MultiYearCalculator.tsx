@@ -18,7 +18,7 @@ import {
   encodeMulti,
   type MultiInsightTab,
 } from "@/lib/share";
-import { FyStackChart } from "./charts";
+import { FyStackChart } from "./lazy-charts";
 import {
   ArrowRight,
   CloseIcon,

@@ -60,7 +60,7 @@ body:has(> main.fx-theme) {
 /* ───────────────────────────────────────────── Hero ───────────────────────────────────────────── */
 .fx-hero {
   background: var(--tint);
-  padding: 44px 0 92px;
+  padding: 44px 0 48px;
 }
 .fx-hero-grid {
   display: grid;
@@ -108,7 +108,7 @@ body:has(> main.fx-theme) {
 
 /* Home page hero: text on the left, current fiscal year card on the right. */
 .fx-home-hero {
-  padding: 44px 0 100px;
+  padding: 44px 0 48px;
 }
 .fx-home-badge {
   display: inline-block;
@@ -206,9 +206,10 @@ body:has(> main.fx-theme) {
   outline-offset: 3px;
 }
 
+/* The calculator is its own block below the intro; it does not overlap it. */
 .fx-calc-wrap {
   position: relative;
-  margin-top: -56px;
+  margin-top: 32px;
   scroll-margin-top: 16px;
 }
 
@@ -699,6 +700,23 @@ body:has(> main.fx-theme) {
 .tool-card-content {
   flex: 1;
   min-width: 0;
+  display: block;
+}
+.tool-card-desc {
+  display: block;
+}
+.learn-all {
+  margin: 0;
+  font-weight: 650;
+}
+.learn-grid {
+  max-width: 920px;
+}
+@media (min-width: 760px) {
+  .learn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
 }
 .tool-card-title-row {
   display: flex;
@@ -777,6 +795,20 @@ body:has(> main.fx-theme) {
   border-radius: 12px;
   background: var(--tint);
   color: var(--green);
+}
+.resource-icon.resource-logo {
+  width: auto;
+  max-width: 100%;
+  height: 48px;
+  background: transparent;
+  justify-content: flex-start;
+}
+.resource-logo img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 160px;
+  object-fit: contain;
 }
 .resource-card h3 {
   margin-top: 4px;
@@ -935,6 +967,10 @@ body:has(> main.fx-theme) {
 /* ───────────────────────────────────────── Quran reflection ───────────────────────────────────────── */
 .quran-reflection {
   padding-block: 56px 64px;
+  /* Below the fold: the browser skips it until it is close to the screen, so the Arabic font (about 100 KB)
+     is not downloaded during the first load. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 .quran-card {
   display: flex;
@@ -1103,6 +1139,14 @@ body:has(> main.fx-theme) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+@media (min-width: 760px) {
+  /* A fixed minimum height for the intro, so both calculator pages start the same way. */
+  .fx-hero {
+    display: flex;
+    align-items: center;
+    min-height: 320px;
+  }
+}
 @media (min-width: 1000px) {
   .fx-split {
     grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
@@ -1123,10 +1167,10 @@ body:has(> main.fx-theme) {
     --gutter: 16px;
   }
   .fx-hero {
-    padding: 28px 0 76px;
+    padding: 28px 0 32px;
   }
   .fx-calc-wrap {
-    margin-top: -48px;
+    margin-top: 20px;
   }
   .fx-section {
     padding: 48px 0;
@@ -1243,9 +1287,7 @@ body:has(> main.fx-theme) {
     opacity: 0;
     transform: translateY(28px);
   }
-  .fx-hero-grid {
-    animation: fade-up 0.45s var(--ease-out) backwards;
-  }
+  /* The hero text is the first thing painted (LCP), so it is not animated in from opacity 0. */
   .fx-jump a,
   .who-cta,
   .help-button,

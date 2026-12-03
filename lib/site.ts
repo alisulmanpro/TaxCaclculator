@@ -17,12 +17,13 @@
  * wording changes: it is shown on the page and written to sitemap.xml.
  */
 export const pageDates = {
-  about: "2026-11-30",
+  about: "2026-12-03",
   privacy: "2026-11-30",
   terms: "2026-11-30",
   contact: "2026-12-02",
-  faqs: "2026-12-02",
+  faqs: "2026-12-03",
   slabs: "2026-12-02",
+  guides: "2026-12-03",
   guideSlabs: "2026-12-02",
   guideDeductions: "2026-12-02",
   guideFiling: "2026-12-02",
@@ -79,6 +80,7 @@ export type PageKey =
   | "home"
   | "multiYear"
   | "slabs"
+  | "guides"
   | "guideSlabs"
   | "guideDeductions"
   | "guideFiling"
@@ -172,6 +174,18 @@ export const pages: Record<PageKey, PageSeo> = {
     sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.slabs },
     navLabel: "Income Tax Slabs",
   },
+  guides: {
+    path: "/tax-guides",
+    title: "Pakistan Tax Guides: Slabs, Deductions and Filing",
+    description:
+      "Plain-English guides to income tax in Pakistan for salaried people: how slabs work, deductions and credits, and how to file your return, with links to official FBR sources.",
+    h1: "Pakistan Tax Guides",
+    lead: "Practical, plain-English guidance for understanding and filing income tax in Pakistan.",
+    socialImageText: "Pakistan tax guides in plain English",
+    keywords: ["Pakistan tax guides", "income tax guide Pakistan", "how to file tax return Pakistan", "salaried tax guide"],
+    sitemap: { priority: 0.8, changeFrequency: "monthly", lastModified: pageDates.guides },
+    navLabel: "Tax Guides",
+  },
   guideSlabs: {
     path: "/tax-guides/income-tax-slabs",
     title: "Income Tax Slabs & System in Pakistan Explained",
@@ -210,13 +224,13 @@ export const pages: Record<PageKey, PageSeo> = {
   },
   faqs: {
     path: "/faqs",
-    title: "Frequently Asked Questions About Salary Tax Calculators",
+    title: "Pakistan Income Tax FAQs: Slabs, Returns and NTN",
     description:
-      "Answers about our Pakistan salary tax calculators: tax slabs, take-home pay, comparing fiscal years, job changes and how the multi-year calculator works.",
+      "Plain answers to common questions about income tax in Pakistan: tax slabs, fiscal year, salary tax, NTN, IRIS, the 30 September return deadline and take-home pay.",
     h1: "Frequently Asked Questions",
-    lead: "Short answers about the salary tax calculators, the tax slabs they apply and how results are worked out.",
-    socialImageText: "Answers about salary tax and our calculators",
-    keywords: ["salary tax calculator FAQ", "Pakistan income tax questions", "take home salary Pakistan"],
+    lead: "Plain answers to common questions about income tax in Pakistan, for salaried people.",
+    socialImageText: "Pakistan income tax questions, answered",
+    keywords: ["Pakistan income tax FAQ", "what is NTN Pakistan", "salary tax questions Pakistan", "FBR return deadline"],
     sitemap: { priority: 0.6, changeFrequency: "monthly", lastModified: pageDates.faqs },
     navLabel: "FAQs",
   },

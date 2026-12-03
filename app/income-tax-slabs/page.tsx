@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
 import PageHero from "@/app/components/info/PageHero";
+import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages, site } from "@/lib/site";
@@ -129,6 +130,7 @@ export default function IncomeTaxSlabsPage() {
         ]}
       />
       <LegalDocument sections={sections} label="Income tax slabs" numbered={false} />
+      <RelatedPages keys={["home", "multiYear", "guideSlabs", "guideDeductions", "faqs"]} sources />
       <CtaBand
         title="See what these slabs mean for your salary"
         text="Enter your monthly salary and the calculator applies the right slabs for the year you choose."

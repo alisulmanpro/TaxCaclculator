@@ -23,7 +23,7 @@ import {
   YearsColumnChart,
   type BandBar,
   type YearBar,
-} from "./charts";
+} from "./lazy-charts";
 import {
   ArrowRight,
   Empty,

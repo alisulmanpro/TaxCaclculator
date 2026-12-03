@@ -489,6 +489,21 @@
   font-size: 14.5px;
   line-height: 1.6;
 }
+.ft-source-logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 44px;
+}
+.ft-source-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .ft-source-out {
   flex: none;
   margin-left: auto;
@@ -869,6 +884,86 @@
   color: #fff;
 }
 
+/* Tax Guides index: facts card beside the popular questions, sources in a row */
+.ft-glance {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+.ft-glance-card {
+  padding: 24px;
+  border: 1px solid #c9ddd1;
+  border-radius: 16px;
+  background: #fff;
+}
+.ft-glance-card h2,
+.ft-glance-faq h2 {
+  margin: 0 0 16px;
+}
+.ft-glance-card dl {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+.ft-glance-card dl > div {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ft-line);
+}
+.ft-glance-card dt {
+  color: var(--ft-muted);
+  font-size: 14.5px;
+}
+.ft-glance-card dd {
+  margin: 4px 0 0;
+  color: var(--ft-heading);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.ft-glance-card p {
+  margin: 16px 0 0;
+  font-weight: 600;
+}
+.ft-glance-more {
+  margin: 14px 0 0;
+  font-weight: 600;
+}
+.ft-source-grid {
+  margin-bottom: 24px;
+}
+.ft-band .ft-callout {
+  margin-top: 0;
+}
+@media (min-width: 900px) {
+  .ft-tools[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ft-glance {
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .ft-source-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ft-source-grid a {
+    height: 100%;
+  }
+}
+
+/* Small notes under link groups */
+.ft-related-sources,
+.ft-accuracy-note {
+  max-width: 70ch;
+  margin: 24px 0 0;
+  line-height: 1.7;
+}
+.ft-faq-more {
+  padding-top: 0;
+}
+.ft-faq-list details p.ft-faq-more {
+  margin-top: -6px;
+  font-weight: 600;
+}
+
 /* FAQ */
 .ft-faq {
   display: grid;
@@ -886,6 +981,44 @@
 }
 .ft-faq-list details + details {
   border-top: 1px solid var(--ft-line);
+}
+/* Numbered list of questions: "1." before each question, one row per question. */
+.ft-faq-numbered {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: faq;
+}
+.ft-faq-numbered > li {
+  counter-increment: faq;
+}
+.ft-faq-numbered > li + li {
+  border-top: 1px solid var(--ft-line);
+}
+.ft-faq-numbered details + details {
+  border-top: 0;
+}
+.ft-faq-numbered summary {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.ft-faq-numbered summary::before {
+  content: counter(faq) ".";
+  flex: none;
+  min-width: 1.6em;
+  color: var(--ft-green);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+.ft-faq-numbered summary::after {
+  margin-left: auto;
+}
+.ft-faq-numbered details p {
+  padding-left: calc(20px + 1.6em + 10px);
+}
+.ft-faq-note {
+  margin: 0;
+  max-width: 60ch;
 }
 .ft-faq-list summary {
   display: flex;
@@ -927,6 +1060,11 @@
   line-height: 1.75;
 }
 
+@media (max-width: 600px) {
+  .ft-faq-numbered details p {
+    padding-left: 20px;
+  }
+}
 @media (min-width: 700px) {
   .ft-linkcards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -945,8 +1083,76 @@
   }
 }
 
+/* ───────────────────────────────────────────── Motion ─────────────────────────────────────────────
+   Entrances come from ScrollObserver (blocks are tagged .scroll-reveal there). Everything below is hover or focus
+   feedback. Only when the visitor has not asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .ft-page a {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  /* Items of one list arrive one after another. */
+  .js-reveal-ready .ft-page .scroll-reveal {
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js-reveal-ready .ft-page .scroll-reveal.is-revealed {
+    transition-delay: 0ms;
+  }
+
+  .ft-cards > li,
+  .ft-highlights > li,
+  .ft-contact-card,
+  .ft-page .ft-linkcards a,
+  .ft-page .ft-tool,
+  .ft-source-list a,
+  .ph-button,
+  .ph-crumbs a,
+  .ft-page .ft-cta-button {
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      opacity 0.4s var(--ease-out);
+  }
+  .ft-badge,
+  .ft-toc-num,
+  .ft-icon,
+  .ft-tool-go,
+  .ft-step-num {
+    transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+  }
+  .ft-faq-list summary::after {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .ft-faq-list summary {
+    transition: background-color 0.2s ease, padding-left 0.2s var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .ft-cards > li:hover,
+  .ft-highlights > li:hover,
+  .ft-contact-card:hover,
+  .ft-page .ft-linkcards a:hover,
+  .ft-page .ft-tool:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px -22px rgba(10, 63, 48, 0.6);
+  }
+  .ph-button:hover,
+  .ft-page .ft-cta-button:hover {
+    transform: translateY(-2px);
+  }
+  .ft-section:hover .ft-badge,
+  .ft-toc a:hover .ft-toc-num,
+  .ft-linkcards a:hover .ft-icon,
+  .ft-steps li:hover .ft-step-num {
+    transform: scale(1.1);
+  }
+  .ft-tool:hover .ft-tool-go {
+    transform: translateX(4px);
+  }
+  .ft-faq-list summary:hover {
+    padding-left: 6px;
   }
 }

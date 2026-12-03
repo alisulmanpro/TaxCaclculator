@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import LegalDocument, { type DocSection } from "@/app/components/info/LegalDocument";
 import PageHero from "@/app/components/info/PageHero";
+import RelatedPages from "@/app/components/info/RelatedPages";
 import { Callout, CtaBand, ExternalLink } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages } from "@/lib/site";
@@ -170,15 +171,20 @@ export default function IncomeTaxSlabsGuidePage() {
   const page = pages.guideSlabs;
   return (
     <main id="main" className="ft-page">
-      <JsonLd data={infoPageJsonLd("guideSlabs", "Home")} />
+      <JsonLd data={infoPageJsonLd("guideSlabs", "Home", [], "guides")} />
       <PageHero
         eyebrow="Tax guide"
         title={page.h1}
         description={page.lead}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: page.navLabel }]}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: pages.guides.navLabel, href: pages.guides.path },
+          { label: page.navLabel },
+        ]}
         updated={{ iso: pageDates.guideSlabs, label: longDate(pageDates.guideSlabs) }}
       />
       <LegalDocument sections={sections} label="Income tax slabs and system" />
+      <RelatedPages keys={["slabs", "home", "guideDeductions", "guideFiling"]} sources />
       <CtaBand title="Try it with your own salary" text="The salary tax calculator shows your tax slab by slab, and your take-home pay.">
         <Link className="ft-cta-button" href="/">
           Open the calculator

@@ -15,7 +15,9 @@ const inter = localFont({
   src: "./fonts/inter-latin-wght-normal.woff2",
   weight: "100 900",
   variable: "--font-inter",
-  display: "swap",
+  // "optional": the page is painted once with the font that is ready. A late font never re-flows the text, which
+  // keeps the first paint (LCP) early on slow mobile connections. The font is preloaded, so it is normally ready.
+  display: "optional",
 });
 const grotesk = localFont({
   src: "./fonts/space-grotesk-latin-wght-normal.woff2",

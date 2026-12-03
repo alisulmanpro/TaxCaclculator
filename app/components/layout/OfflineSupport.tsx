@@ -36,18 +36,28 @@ export default function OfflineSupport() {
     if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
 
     let cancelled = false;
+    let removeWarmListeners = () => {};
     const start = () => {
       navigator.serviceWorker
         .register("/sw.js", { scope: "/" })
         .then(() => navigator.serviceWorker.ready)
         .then(() => {
           if (cancelled || !navigator.onLine) return;
+          // The PDF code is about 1.2 MB of JavaScript. Running it on every page load slows the first visit, so it is
+          // fetched once the person starts using the page (touch, click or key). The service worker saves it then, and
+          // "Download PDF" works offline later.
           const warm = () => {
-            // The service worker saves this chunk the first time it is fetched.
-            void import("pdf-reports").catch(() => undefined);
+            const run = () => void import("pdf-reports").catch(() => undefined);
+            if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 8000 });
+            else setTimeout(run, 3000);
           };
-          if ("requestIdleCallback" in window) window.requestIdleCallback(warm, { timeout: 8000 });
-          else setTimeout(warm, 3000);
+          const events = ["pointerdown", "keydown", "touchstart"] as const;
+          const onFirstUse = () => {
+            events.forEach((name) => window.removeEventListener(name, onFirstUse));
+            warm();
+          };
+          events.forEach((name) => window.addEventListener(name, onFirstUse, { passive: true }));
+          removeWarmListeners = () => events.forEach((name) => window.removeEventListener(name, onFirstUse));
         })
         .catch(() => undefined);
     };
@@ -59,6 +69,7 @@ export default function OfflineSupport() {
     else window.addEventListener("load", whenIdle, { once: true });
     return () => {
       cancelled = true;
+      removeWarmListeners();
       window.removeEventListener("load", whenIdle);
     };
   }, []);

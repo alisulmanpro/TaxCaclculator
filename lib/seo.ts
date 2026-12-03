@@ -1,7 +1,7 @@
 // Builders for page <head> metadata and JSON-LD structured data.
 // All text comes from lib/site.ts and lib/faqs.ts — edit those, not this file.
 import type { Metadata } from "next";
-import { absoluteUrl, fullTitle, pages, site, type CalculatorKey, type PageKey } from "./site";
+import { absoluteUrl, fullTitle, pageDates, pages, site, type CalculatorKey, type PageKey } from "./site";
 import type { Faq } from "./faqs";
 
 /** Metadata for one page (title, description, canonical, social cards). */
@@ -49,6 +49,15 @@ export function siteJsonLd() {
         name: site.name,
         url: site.url,
         logo: { "@type": "ImageObject", url: `${site.url}/logo.png`, width: 720, height: 247 },
+        description:
+          "An independent website with free Pakistan salary income tax calculators and plain-language tax guides. It is not part of the FBR or the Government of Pakistan.",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: site.contactEmail,
+          availableLanguage: "English",
+        },
+        publishingPrinciples: absoluteUrl("/about#accuracy"),
         ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
       },
       {
@@ -126,12 +135,33 @@ export function pageJsonLd(key: CalculatorKey, faqs: Faq[]) {
  * WebPage + BreadcrumbList for a plain information page. `homeCrumb` is the name of the first
  * breadcrumb; pass the same text the page shows.
  */
-export function infoPageJsonLd(key: Exclude<PageKey, CalculatorKey>, homeCrumb: string = pages.home.navLabel) {
+export function infoPageJsonLd(
+  key: Exclude<PageKey, CalculatorKey>,
+  homeCrumb: string = pages.home.navLabel,
+  faqs: Faq[] = [],
+  /** A page between Home and this one in the breadcrumb (the three guides sit under "Tax Guides"). */
+  parent?: Exclude<PageKey, CalculatorKey>,
+) {
   const page = pages[key];
   const url = absoluteUrl(page.path);
+  // The date the page text was last changed (lib/site.ts → pageDates); never generated automatically.
+  const modified = (pageDates as Record<string, string | undefined>)[key];
   return {
     "@context": "https://schema.org",
     "@graph": [
+      ...(faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
@@ -140,13 +170,25 @@ export function infoPageJsonLd(key: Exclude<PageKey, CalculatorKey>, homeCrumb: 
         description: page.description,
         inLanguage: site.language,
         isPartOf: { "@id": ids.website },
+        publisher: { "@id": ids.org },
+        ...(modified ? { dateModified: modified } : {}),
       },
       {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumbs`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: homeCrumb, item: absoluteUrl(pages.home.path) },
-          { "@type": "ListItem", position: 2, name: page.navLabel, item: url },
+          ...(parent
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: pages[parent].navLabel,
+                  item: absoluteUrl(pages[parent].path),
+                },
+              ]
+            : []),
+          { "@type": "ListItem", position: parent ? 3 : 2, name: page.navLabel, item: url },
         ],
       },
     ],

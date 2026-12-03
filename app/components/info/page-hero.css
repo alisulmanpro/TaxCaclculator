@@ -1,45 +1,76 @@
 /*
- * Introduction of the information pages (PageHero). Light, like the calculator pages' hero:
- * no background image, no pattern, no script. Scoped to .ph.
+ * Introduction of the information pages (PageHero): one plain green band, no image, no pattern, no gradient.
+ * Text is white or very light green on #0f5c45 (white = 8.1:1). Scoped to .ph.
  */
 .ph {
-  padding: 24px 0 44px;
-  border-bottom: 1px solid #d3e4da;
-  background: #eaf3ee;
-  color: #24352e;
+  padding: 20px 0 48px;
+  background: #0f5c45;
+  color: #e8f3ed;
 }
 .ph-wrap {
   width: min(100% - 48px, 1120px);
   margin-inline: auto;
 }
+
+/* Breadcrumb: one rounded bar, home icon first, chevrons between the steps, the current page in bold. */
+.ph-crumbs {
+  margin: 0 0 26px;
+}
 .ph-crumbs ol {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 8px;
-  margin: 0 0 28px;
-  padding: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 6px;
   list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
   font-size: 14px;
+  line-height: 1.3;
+}
+.ph-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
 }
 .ph-crumbs li + li::before {
-  content: "/";
-  margin-right: 8px;
-  color: #3f5048;
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 2px;
+  border-top: 1.5px solid #bcd9cb;
+  border-right: 1.5px solid #bcd9cb;
+  transform: rotate(45deg);
+}
+.ph-crumbs a,
+.ph-crumbs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  overflow-wrap: anywhere;
 }
 .ph-crumbs a {
-  display: inline-block;
-  padding: 4px 0;
-  color: #0f5c45;
-  font-weight: 600;
-  text-underline-offset: 3px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ph-crumbs a:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.ph-crumbs a svg {
+  flex: none;
 }
 .ph-crumbs span {
-  color: #24352e;
-  font-weight: 600;
+  background: #fff;
+  color: #0a3f30;
+  font-weight: 700;
 }
-.ph-wrap > .ph-eyebrow:first-child {
-  margin-top: 8px;
-}
+
 .ph-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -48,7 +79,7 @@
   padding: 6px 13px;
   border-radius: 999px;
   background: #fff;
-  color: #0f5c45;
+  color: #0a3f30;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -64,7 +95,7 @@
 .ph h1 {
   max-width: 17em;
   margin: 0;
-  color: #111;
+  color: #fff;
   font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
   font-weight: 750;
   letter-spacing: -0.028em;
@@ -74,7 +105,7 @@
 .ph-description {
   max-width: 40em;
   margin: 16px 0 0;
-  color: #33473e;
+  color: #e8f3ed;
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   line-height: 1.6;
   text-wrap: pretty;
@@ -91,25 +122,26 @@
   justify-content: center;
   min-height: 48px;
   padding: 11px 22px;
-  border: 2px solid #0f5c45;
+  border: 2px solid #fff;
   border-radius: 10px;
-  background: #0f5c45;
-  color: #fff;
+  background: #fff;
+  color: #0a3f30;
   font-weight: 700;
   text-decoration: none;
 }
 .ph .ph-button:hover {
-  border-color: #0a4735;
-  background: #0a4735;
-  color: #fff;
+  border-color: #ffe6c2;
+  background: #ffe6c2;
+  color: #0a3f30;
 }
 .ph .ph-button-ghost {
   background: transparent;
-  color: #0f5c45;
+  color: #fff;
 }
 .ph .ph-button-ghost:hover {
-  background: #fff;
-  color: #0a3f30;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+  color: #fff;
 }
 .ph-facts {
   display: flex;
@@ -118,7 +150,7 @@
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
-  color: #24352e;
+  color: #fff;
   font-size: 14.5px;
   font-weight: 600;
 }
@@ -129,13 +161,19 @@
 }
 .ph-facts svg {
   flex: none;
-  color: #0f5c45;
+  color: #ffe6c2;
 }
 .ph :focus-visible {
-  outline-color: #0f5c45;
+  outline: 3px solid #ffe6c2;
+  outline-offset: 2px;
 }
 @media (min-width: 960px) {
   .ph {
-    padding: 28px 0 56px;
+    padding: 24px 0 60px;
+  }
+}
+@media (max-width: 520px) {
+  .ph-crumbs ol {
+    border-radius: 18px;
   }
 }

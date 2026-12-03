@@ -3,10 +3,13 @@ import Link from "next/link";
 import JsonLd from "@/app/components/seo/JsonLd";
 import { Icon, type IconName } from "@/app/components/info/icons";
 import PageHero from "@/app/components/info/PageHero";
+import RelatedPages from "@/app/components/info/RelatedPages";
 import { CtaBand } from "@/app/components/info/parts";
 import { infoPageJsonLd, pageMetadata } from "@/lib/seo";
 import { longDate, pageDates, pages, site } from "@/lib/site";
 import { toolCategories } from "@/lib/tools-directory";
+import { officialSources as sources } from "@/lib/official-sources";
+import SourceMark from "@/app/components/info/SourceMark";
 
 /*
  * Describe only what the website really does: no founding story, team, credentials or partnerships.
@@ -26,6 +29,7 @@ const jumpLinks = [
   { id: "principles", label: "Guiding principles" },
   { id: "calculators", label: "Calculators" },
   { id: "how-it-works", label: "How it works" },
+  { id: "accuracy", label: "Accuracy and corrections" },
   { id: "information", label: "Information approach" },
 ];
 
@@ -114,23 +118,30 @@ const steps = [
   },
 ];
 
-const sources = [
+/** Methodology, update and correction policy. Describes only what the site does; no reviewers or credentials. */
+const accuracy: Item[] = [
   {
-    name: "Federal Board of Revenue",
-    text: "Official income tax information, notifications and publications.",
-    href: "https://www.fbr.gov.pk/",
+    icon: "calculator",
+    title: "How we calculate",
+    text: "A calculator takes your annual salary, applies the salaried-person slabs of the fiscal year you choose one band at a time, and adds a surcharge where that year has one. The work is done in your browser.",
   },
   {
-    name: "FBR IRIS portal",
-    text: "The FBR’s online system for registration and income tax returns.",
-    href: "https://iris.fbr.gov.pk/",
+    icon: "book",
+    title: "What we rely on",
+    text: "The rates come from the Finance Acts and the FBR’s published schedules. Guides and FAQs explain how the rules work in general and send you to the FBR for the current notice.",
   },
   {
-    name: "Pakistan Code",
-    text: "Federal laws published by the Ministry of Law and Justice.",
-    href: "https://pakistancode.gov.pk/",
+    icon: "calendar",
+    title: "How we update",
+    text: `Every information page shows when it was last updated. When a rate or rule changes, the calculators and the dates are updated together. Tax rates and calculator rules were last updated on ${site.taxRatesLastUpdated}.`,
+  },
+  {
+    icon: "mail",
+    title: "How we correct",
+    text: "If a figure or an explanation looks wrong, email us the page, the fiscal year and the figures. We check it against official sources and correct it when it is wrong.",
   },
 ];
+
 
 export default function AboutPage() {
   const page = pages.about;
@@ -295,6 +306,33 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="ft-band" data-tone="tint" aria-labelledby="accuracy">
+        <div className="ft-wrap">
+          <div className="ft-band-head">
+            <h2 id="accuracy">How We Keep Information Accurate</h2>
+            <p>
+              How the numbers are worked out, where they come from, how the pages are kept up to date and how mistakes are
+              fixed. Our results are estimates, not tax advice.
+            </p>
+          </div>
+          <ul className="ft-cards">
+            {accuracy.map((item) => (
+              <li key={item.title}>
+                <span className="ft-icon">
+                  <Icon name={item.icon} size={22} />
+                </span>
+                <h3 id={slug(item.title)}>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="ft-accuracy-note">
+            Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> to report an error. See also the{" "}
+            <Link href="/income-tax-slabs">income tax slabs we apply</Link> and our <Link href="/faqs">tax FAQs</Link>.
+          </p>
+        </div>
+      </section>
+
       <section className="ft-band" data-tone="soft" aria-labelledby="information">
         <div className="ft-wrap ft-sources">
           <div className="ft-sources-text">
@@ -317,9 +355,7 @@ export default function AboutPage() {
             {sources.map((source) => (
               <li key={source.href}>
                 <a href={source.href} target="_blank" rel="noreferrer noopener">
-                  <span className="ft-icon">
-                    <Icon name="book" size={22} />
-                  </span>
+                  <SourceMark id={source.id} />
                   <span>
                     <strong>{source.name}</strong>
                     <small>{source.text}</small>
@@ -335,6 +371,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <RelatedPages keys={["guideSlabs", "guideDeductions", "guideFiling", "faqs"]} />
       <CtaBand
         title="Start Understanding Your Income Tax Today"
         text="Choose a calculator that matches your needs and explore your estimated tax and take-home salary."

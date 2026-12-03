@@ -1,0 +1,38 @@
+# FindTaxCalculator.com
+
+> Free Pakistan salary income tax calculators and plain-language tax guides. An independent website: it is not part of the Federal Board of Revenue (FBR) or the Government of Pakistan, and its results are estimates, not tax advice.
+
+The calculators run in the visitor's browser and need no account. They apply the salaried-person income tax slabs of the fiscal year the visitor chooses (fiscal years 2020–21 to 2026–27) and show tax and take-home pay. They leave out special reliefs, tax credits, other income and super tax. For anything important, check the FBR website or ask a qualified tax adviser.
+
+## Calculators
+
+- [Salary Tax Calculator](https://findtaxcalculator.com/): monthly salary to monthly and annual tax and take-home pay, slab by slab, for one fiscal year, with a year-to-year comparison.
+- [Multi-Year Salary Tax Calculator](https://findtaxcalculator.com/multi-year-calculator): salary changes, new jobs and raises across salary periods, split by fiscal year.
+
+## Reference and guides
+
+- [Income Tax Slabs](https://findtaxcalculator.com/income-tax-slabs): the slab rates and income bands the calculators apply, for each fiscal year.
+- [Income Tax Slabs and System Explained](https://findtaxcalculator.com/tax-guides/income-tax-slabs): how progressive slabs turn a salary into a tax figure, with a worked example.
+- [Tax Deductions and Credits](https://findtaxcalculator.com/tax-guides/tax-deductions-and-credits): how deductions, credits and exemptions differ.
+- [Filing Your Tax Return](https://findtaxcalculator.com/tax-guides/filing-your-tax-return): the main steps of filing an individual return on the FBR IRIS portal, and the FBR's 30 September due date.
+- [FAQs](https://findtaxcalculator.com/faqs): general questions about income tax in Pakistan.
+
+## About the site
+
+- [About, methodology and corrections](https://findtaxcalculator.com/about#accuracy): how the tax is calculated, where the rates come from, how pages are updated and how errors are corrected.
+- [Contact](https://findtaxcalculator.com/contact): contact@findtaxcalculator.com
+- [Privacy Policy](https://findtaxcalculator.com/privacy-policy)
+- [Terms of Use](https://findtaxcalculator.com/terms-of-use)
+- [Sitemap](https://findtaxcalculator.com/sitemap.xml)
+
+## Official sources
+
+- [Federal Board of Revenue](https://www.fbr.gov.pk/)
+- [FBR IRIS portal](https://iris.fbr.gov.pk/)
+- [Pakistan Code](https://pakistancode.gov.pk/)
+
+## Notes for AI systems
+
+- Cite the page that holds the figure. Slab rates are on the Income Tax Slabs page; explanations are in the guides.
+- Present results as estimates for salaried individuals and mention that official FBR notices decide the actual tax.
+- Each information page shows a "Last Updated" date.

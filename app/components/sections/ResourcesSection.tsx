@@ -1,10 +1,12 @@
 import { site } from "@/lib/site";
+import { sourceLogo, type OfficialSourceId } from "@/lib/official-sources";
 import SectionHeader from "./SectionHeader";
 
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8 } as const;
 
-const resources = [
+const resources: { id: OfficialSourceId; name: string; text: string; label: string; url: string; icon: React.ReactNode }[] = [
   {
+    id: "fbr",
     name: "Federal Board of Revenue",
     text: "Pakistan's official source for income tax information, forms and updates.",
     label: "Visit FBR",
@@ -17,6 +19,7 @@ const resources = [
     ),
   },
   {
+    id: "iris",
     name: "FBR Iris portal",
     text: "Access your official registration, income tax returns and filing records.",
     label: "Open Iris",
@@ -29,6 +32,7 @@ const resources = [
     ),
   },
   {
+    id: "pakistan-code",
     name: "Pakistan Code",
     text: "Find federal legislation and review the laws behind your tax obligations.",
     label: "Explore legislation",
@@ -70,7 +74,17 @@ export default function ResourcesSection({
               target="_blank"
               rel="noreferrer noopener"
             >
-              <span className="resource-icon">{resource.icon}</span>
+              {(() => {
+                const logo = sourceLogo(resource.id);
+                return logo ? (
+                  <span className="resource-icon resource-logo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={logo} alt="" height={44} loading="lazy" decoding="async" />
+                  </span>
+                ) : (
+                  <span className="resource-icon">{resource.icon}</span>
+                );
+              })()}
               <h3>{resource.name}</h3>
               <p>{resource.text}</p>
               <span className="resource-link">
